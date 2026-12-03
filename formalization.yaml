@@ -1,0 +1,272 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exponential Cancellation and Sharp Regimes for Inverse-Weighted Turan Exponential Sums (MathOverflow 516735)"
+  description: >-
+    Self-contained Lean 4 negative resolution of MathOverflow question 516735
+    (posed by Pedro Caceres on November 6, 2026), together with the companion
+    13-page AMS LaTeX paper in paper/mathoverflow_516735.tex. Over the single
+    Mathlib import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals,
+    constructs the explicit inverted-horocycle frequency family
+    lam_j = (1 - rho) / (1 - rho * exp(2 * pi * i * j / n)) with exact
+    all-positive Laguerre series, proves the universal harmonic-mean upper bound
+    c(theta, u, n) <= 2 * n * exp(-(theta / e) * n * u / (n + u)) (extending to
+    every closed strip [sigma_0, 1] x i R), establishes the saddle-point
+    uniform-in-u rate 2 * n * exp(-beta_*(theta) * n) and full -theta * u decay,
+    refutes polynomial lower bounds C * (u * n)^(-A) for every theta in (0, 1),
+    proves a matching u-uniform exponential lower bound via a self-contained
+    discrete-Cauchy Turan second main theorem, derives the exact Poisson limit
+    and strict minimax law for critical-line arithmetic progressions, and
+    identifies the dual n = 2 cancellation thresholds theta = 1 / 3 in the strip
+    and theta = 1 / 2 on the critical line.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.NT", "math.CV", "math.CA"]
+  msc2020: ["11M41", "30B50", "11L03", "42A05"]
+
+sources:
+  - title: "Exponential Cancellation and Sharp Regimes for Inverse-Weighted Turan Exponential Sums"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_516735.tex"
+    relationship: "other"
+    note: "Original negative resolution of MathOverflow question 516735 and two-variable structure theory for inverse-weighted Turan exponential sums via inverted-horocycle Laguerre expansions, discrete-Cauchy Turan second main theorem, critical-line Poisson minimax, and two-frequency phase-trapping analysis; formalized in Mathoverflow516735.lean with AMS paper paper/mathoverflow_516735.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "A Turan-type lower bound for exponential sums whose coefficients are 1/lambda_j with Re lambda_j > 0"
+    authors:
+      - "Pedro Caceres"
+    type: "website"
+    location: "https://mathoverflow.net/questions/516735"
+    relationship: "background"
+    note: "Source MathOverflow question 516735 (asked November 6, 2026), asking whether c(theta, u, n) = inf_{lam} max_{theta * u <= ell <= u} exp(-ell) * |sum_j exp(lam_j * ell) / lam_j| over lam_1 = 1 and 0 < Re(lam_j) <= 1 admits a polynomial lower bound c(theta) * (u * n)^(-A) or decays exponentially via an explicit family of configurations."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete proof over a single Mathlib import of all exported theorems in
+    Mathoverflow516735, including the negative resolution of MathOverflow
+    question 516735 for every theta in (0, 1) and in every closed strip
+    [sigma_0, 1] x i R, the inverted-horocycle positive Laguerre expansion and
+    harmonic-mean and saddle-point bounds, a self-contained Turan second main
+    theorem and matching u-uniform exponential lower bound, the critical-line
+    Poisson limit and strict minimax law, and the exact dual n = 2 thresholds
+    theta <= 1 / 3 and theta <= 1 / 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 516735 (November 6, 2026); formalized directly over Mathlib.Analysis.SpecialFunctions.ImproperIntegrals without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the inverted-horocycle and companion theorems, formalized Mathoverflow516735.lean, and prepared paper/mathoverflow_516735.tex."
+
+fidelity:
+  divergences: >-
+    None. Admissible tuples lam : Fin n -> C satisfy lam_0 = 1 and
+    0 < Re(lam_j) <= 1 (with 0-based Fin n indexing matching 1-based
+    1, ..., n); normSup theta u lam equals the attained maximum of
+    exp(-ell) * norm(sum_j exp(lam_j * ell) / lam_j) on [theta * u, u];
+    turanConst theta u n takes the exact infimum over all admissible n-tuples;
+    every upper-bound witness consists of pairwise distinct frequencies; and
+    polynomial lower bounds C * (u * n)^(-A) are refuted individually for every
+    theta in (0, 1) with C > 0 and A > 0 allowed to depend on theta.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel, leanchecker, and comparator across all thirty-four interface theorems (and standard-axiom audit across all eighty public theorems: zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity check against MathOverflow question 516735, and programmatic declaration-level alignment check against paper/mathoverflow_516735.tex."
+
+alignment:
+  namespace: "Mathoverflow516735"
+  statements:
+    - source: "Proposition 2.1(2) (paper/mathoverflow_516735.tex); backward Laplace representation"
+      lean: "Mathoverflow516735.backward_average_laplace_integral"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves Bochner integrability and exact Laplace integral identity expressing exp(-ell) * expSum lam ell via unitExpSum."
+    - source: "Proposition 2.1(3) (paper/mathoverflow_516735.tex); critical-line monotonicity in n"
+      lean: "Mathoverflow516735.critTuranConst_antitone_n"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves critTuranConst theta u n_2 <= critTuranConst theta u n_1 for 1 <= n_1 <= n_2."
+    - source: "Proposition 2.1(3) (paper/mathoverflow_516735.tex); full-strip monotonicity in n"
+      lean: "Mathoverflow516735.turanConst_antitone_n"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves turanConst theta u n_2 <= turanConst theta u n_1 for 1 <= n_1 <= n_2."
+    - source: "Theorem 1.2 (paper/mathoverflow_516735.tex); geometry and distinctness of horocycleConfig"
+      lean: "Mathoverflow516735.horocycleConfig_properties"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves strip admissibility in [(1 - rho)/(1 + rho), 1], horocycle circle equation, pairwise distinctness, conjugate symmetry, and Re(1/lam_j) >= 1."
+    - source: "Theorem 1.2 (paper/mathoverflow_516735.tex); open-disk Laguerre generating series"
+      lean: "Mathoverflow516735.laguerre_generating_function"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Establishes the absolutely convergent Taylor series of (1 - t) * exp(s * t / (1 - t)) for |t| < 1."
+    - source: "Theorem 1.2 (paper/mathoverflow_516735.tex); positive Laguerre series for inverted horocycles"
+      lean: "Mathoverflow516735.horocycle_laguerre_expansion"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Expresses exp(-ell) * expSum (horocycleConfig n rho) ell as an exact all-positive real series over multiples m * n."
+    - source: "Theorem 1.2 (paper/mathoverflow_516735.tex); strict two-sided horocycle sandwich"
+      lean: "Mathoverflow516735.horocycle_two_sided_sandwich"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves the strict lower and Cauchy-majorized upper bounds on normExpSum (horocycleConfig n rho) ell for R in (rho, 1) and ell > 0."
+    - source: "Theorem 1.3(1) (paper/mathoverflow_516735.tex); explicit horocycle harmonic-mean bound"
+      lean: "Mathoverflow516735.horocycle_harmonic_exp_upper"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Bounds normSup theta u (horocycleConfig n (e^(-1) * n / (n + u))) by 2 * n * exp(-(theta / e) * n * u / (n + u))."
+    - source: "Theorem 1.3(1) (paper/mathoverflow_516735.tex); universal harmonic-mean upper bound on turanConst"
+      lean: "Mathoverflow516735.turanConst_harmonic_exp_upper"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves c(theta, u, n) <= 2 * n * exp(-(theta / e) * n * u / (n + u)) for all theta in (0, 1), u > 0, and n >= 2."
+    - source: "Theorem 1.3(1) (paper/mathoverflow_516735.tex); closed-strip harmonic-mean upper bound"
+      lean: "Mathoverflow516735.stripTuranConst_harmonic_exp_upper"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Extends the harmonic-mean exponential upper bound to stripTuranConst sigma_0 theta u n for u >= (2 * sigma_0 / (1 - sigma_0)) * n."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_516735.tex); existence and uniqueness of saddle-point root"
+      lean: "Mathoverflow516735.saddle_kappa_exists_unique"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves unique solvability of (1 - alpha) * kappa - log kappa = 1 in (e^(-1), 1) for every alpha in (0, 1)."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_516735.tex); defining equation and interval of saddleKappa"
+      lean: "Mathoverflow516735.saddleKappa_spec"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Verifies e^(-1) < saddleKappa alpha < 1 and (1 - alpha) * saddleKappa alpha - log (saddleKappa alpha) = 1."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_516735.tex); sharp two-sided bounds on saddleRate"
+      lean: "Mathoverflow516735.saddleRate_bounds"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves alpha / e < saddleRate alpha < min(alpha, e^(-1)) for every alpha in (0, 1)."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_516735.tex); finite-(u, n) saddle-point upper bound"
+      lean: "Mathoverflow516735.turanConst_saddle_upper"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves c(theta, u, n) <= ((n + 2 * u) / ((1 - kappa_*(alpha)) * n + u)) * n * exp(-beta_*(alpha) * n) at alpha = theta * u / (n + u)."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_516735.tex); u-uniform saddle-point decay in n"
+      lean: "Mathoverflow516735.turanConst_uniform_n_saddle_upper"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves sInf_{u >= 1} c(theta, u, n) <= 2 * n * exp(-beta_*(theta) * n) for all n >= 2."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_516735.tex); asymptotic saddle-point decay on rays u >= gamma * n"
+      lean: "Mathoverflow516735.turanConst_ray_saddle_decay"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves c(theta, u, n) <= 3 * n * exp(-(beta_*(theta) - eps) * n) for u >= gamma * n and n >= 2."
+    - source: "Theorem 1.3(3) (paper/mathoverflow_516735.tex); explicit full -rho * theta * u upper bound"
+      lean: "Mathoverflow516735.turanConst_full_u_decay"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves c(theta, u, n) <= (2 / (1 - rho)) * n * exp(-rho * theta * u) at n = max(2, ceil(4 * u / (1 - rho)))."
+    - source: "Theorem 1.3(3) (paper/mathoverflow_516735.tex); asymptotic -theta exponential decay rate in u"
+      lean: "Mathoverflow516735.turanConst_u_decay_rate"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves sInf_{n >= 1} c(theta, u, n) <= exp(-(theta - eps) * u) for all sufficiently large u."
+    - source: "Theorem 1.3(4) (paper/mathoverflow_516735.tex); refutation of polynomial lower bounds in every closed strip"
+      lean: "Mathoverflow516735.stripTuranConst_no_poly_lower_bound"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Refutes polynomial lower bounds C * (u * n)^(-A) on stripTuranConst sigma_0 theta u n for all sigma_0, theta in (0, 1)."
+    - source: "Theorem 1.3(4) (paper/mathoverflow_516735.tex); per-theta refutation of polynomial lower bounds"
+      lean: "Mathoverflow516735.mathoverflow_516735_disproof_per_theta"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves for every theta in (0, 1) that no C > 0 and A > 0 satisfy c(theta, u, n) >= C * (u * n)^(-A) for all u >= 1 and n >= 1."
+    - source: "Theorem 1.3(4) and Problem 1.1 (paper/mathoverflow_516735.tex); negative resolution of MathOverflow question 516735"
+      lean: "Mathoverflow516735.mathoverflow_516735"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Resolves MathOverflow question 516735 in the negative by refuting polynomial lower bounds on turanConst theta u n."
+    - source: "Theorem 1.4(1) (paper/mathoverflow_516735.tex); self-contained Turan second main theorem"
+      lean: "Mathoverflow516735.turan_second_main_theorem"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves max_{M+1 <= nu <= M+N} |sum_j b_j z_j^nu| >= (4 / N) * (N / (8 * e * (M + 2 * N)))^N * S_min via Chebyshev separation and discrete Cauchy interpolation."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_516735.tex); u-uniform exponential lower bound on turanConst"
+      lean: "Mathoverflow516735.turanConst_uniform_lower"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves c(theta, u, n) >= (4 / n) * ((1 - theta) / (8 * e * (2 - theta)))^n >= 2 * ((1 - theta) / (10 * e * (2 - theta)))^n for all u > 0 and n >= 1."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_516735.tex); two-sided uniform exponential decay law in n"
+      lean: "Mathoverflow516735.turanConst_uniform_two_sided_log"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Establishes matching linear-in-n upper and lower bounds on log(sInf_{u >= 1} c(theta, u, n)) for every theta in (0, 1)."
+    - source: "Theorem 1.5(1) (paper/mathoverflow_516735.tex); uniform O(1/(m+1)) Poisson approximation for critical-line progressions"
+      lean: "Mathoverflow516735.regularAP_uniform_error"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves uniform O(1 / (m + 1)) convergence of regularAPConfig m d to (T / (1 - exp(-T))) * exp(-ell) on compact subsets of (0, T)."
+    - source: "Theorem 1.5(1) (paper/mathoverflow_516735.tex); pointwise Poisson limit on all of R including period lattice"
+      lean: "Mathoverflow516735.regularAP_poisson_tendsto"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves convergence of regularAPConfig m d to poissonLimit d ell for every ell in R, including midpoint jumps on T * Z."
+    - source: "Theorem 1.5(2) (paper/mathoverflow_516735.tex); strict unattained lower bound on poissonSup"
+      lean: "Mathoverflow516735.poissonSup_strict_lower"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves poissonSup theta u d > min(1, (u / (1 - exp(-u))) * exp(-theta * u)) for every d > 0 and > 1 for d >= 2 * pi / ((1 - theta) * u)."
+    - source: "Theorem 1.5(2) (paper/mathoverflow_516735.tex); exact Poisson minimax over spacing d > 0"
+      lean: "Mathoverflow516735.poissonSup_minimax"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves sInf_{d > 0} poissonSup theta u d = min(1, (u / (1 - exp(-u))) * exp(-theta * u))."
+    - source: "Theorem 1.5(2) (paper/mathoverflow_516735.tex); exponential decay in u on the critical line"
+      lean: "Mathoverflow516735.critTuranConst_exp_u_decay"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves sInf_{n >= 1} critTuranConst theta u n <= min(1, (u / (1 - exp(-u))) * exp(-theta * u)), refuting polynomial lower bounds on Re(lam_j) = 1."
+    - source: "Theorem 1.6(1) (paper/mathoverflow_516735.tex); universal n = 2 lower bounds in the full strip"
+      lean: "Mathoverflow516735.turanConst_two_lower"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves c(theta, u, 2) = 1 for theta <= 1 / 3 and c(theta, u, 2) >= sin(pi * (1 - theta) / (1 + theta)) for theta in [1 / 3, 1)."
+    - source: "Theorem 1.6(1) (paper/mathoverflow_516735.tex); exact n = 2 full-strip threshold theta <= 1 / 3"
+      lean: "Mathoverflow516735.turanConst_two_eq_one_iff"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves (forall u > 0, c(theta, u, 2) = 1) iff theta <= 1 / 3 for every theta in (0, 1)."
+    - source: "Theorem 1.6(2) (paper/mathoverflow_516735.tex); universal n = 2 lower bounds on the critical line"
+      lean: "Mathoverflow516735.critTuranConst_two_lower"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves c_crit(theta, u, 2) = 1 for theta <= 1 / 2 and c_crit(theta, u, 2) >= 2 * sin(pi * (1 - theta) / (2 * (1 + theta))) for theta in [1 / 2, 1)."
+    - source: "Theorem 1.6(2) (paper/mathoverflow_516735.tex); exact large-u limit for two critical-line frequencies"
+      lean: "Mathoverflow516735.critTuranConst_two_tendsto"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves lim_{u -> infinity} c_crit(theta, u, 2) = 2 * sin(pi * (1 - theta) / (2 * (1 + theta))) < 1 for every theta in (1 / 2, 1)."
+    - source: "Theorem 1.6(2) (paper/mathoverflow_516735.tex); exact n = 2 critical-line threshold theta <= 1 / 2"
+      lean: "Mathoverflow516735.critTuranConst_two_eq_one_iff"
+      module: "Mathoverflow516735"
+      status: "proved"
+      note: "Proves (forall u > 0, c_crit(theta, u, 2) = 1) iff theta <= 1 / 2 for every theta in (0, 1)."

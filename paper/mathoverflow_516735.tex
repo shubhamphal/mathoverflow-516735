@@ -1,0 +1,1342 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\rmRe}{\mathrm{Re}}
+\newcommand{\rmIm}{\mathrm{Im}}
+\newcommand{\rmAP}{\mathrm{AP}}
+\newcommand{\rmcrit}{\mathrm{crit}}
+\newcommand{\rmsgn}{\mathrm{sgn}}
+\newcommand{\ccrit}{c_{\rmcrit}}
+\newcommand{\Acrit}{\cA_n^{\rmcrit}}
+\newcommand{\Atwocrit}{\cA_2^{\rmcrit}}
+\newcommand{\Ftil}{\widetilde{F}}
+\newcommand{\leandecl}[2]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}} (\texttt{\#L#2})}
+\newcommand{\leanid}[1]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title[Inverse-Weighted Tur\'an Exponential Sums]{Exponential Cancellation and Sharp Regimes for Inverse-Weighted Tur\'an Exponential Sums}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 11M41, 30B50; Secondary 11L03, 42A05}
+\keywords{Turan power-sum theory, exponential sums, Dirichlet polynomials, inverted horocycles, Laguerre series, Chebyshev minimax inequality, Poisson summation, Dirichlet kernel}
+
+\begin{document}
+
+\begin{abstract}
+For an integer $n \ge 1$, real parameters $\theta \in (0, 1)$ and $u > 0$, and
+an admissible frequency tuple $\lambda = (\lambda_0, \ldots, \lambda_{n-1}) \in
+\C^n$ normalized by $\lambda_0 = 1$ and $0 < \rmRe\,\lambda_j \le 1$ for
+$0 \le j < n$, define the inverse-weighted normalized supremum
+\[
+  M_{\theta, u}(\lambda)
+  = \sup_{\ell \in [\theta u, u]} e^{-\ell}
+    \biggl|\sum_{j=0}^{n-1} \frac{e^{\lambda_j \ell}}{\lambda_j}\biggr|
+\]
+and the extremal constant $c(\theta, u, n) = \inf_{\lambda} M_{\theta, u}(\lambda)$
+over all admissible $n$-tuples $\lambda$, together with its vertical-strip
+variant $c_{\sigma_0}(\theta, u, n)$ ($\sigma_0 \le \rmRe\,\lambda_j \le 1$)
+and its critical-line variant $\ccrit(\theta, u, n)$ ($\rmRe\,\lambda_j = 1$).
+Motivated by Tur\'an's second main theorem, Pedro Caceres (MathOverflow
+Question 516735, November 2026) asked whether for every $\theta \in (0, 1)$
+there exist constants $C(\theta) > 0$ and $A(\theta) > 0$ such that
+$c(\theta, u, n) \ge C(\theta)(u n)^{-A(\theta)}$ for all $u \ge 1$ and
+$n \ge 1$.
+
+We answer this question in the negative for every $\theta \in (0, 1)$ and
+determine the two-variable behavior of $c(\theta, u, n)$,
+$c_{\sigma_0}(\theta, u, n)$, and $\ccrit(\theta, u, n)$. First, introducing
+the inverted-horocycle tuples $\lambda_j = (1 - \rho)/(1 - \rho \zeta_n^j)$
+with $\rho \in (0, 1)$ and $\zeta_n = e^{2\pi i / n}$, we obtain an exact
+all-positive Laguerre series for
+$e^{-\ell} \sum_{j=0}^{n-1} e^{\lambda_j \ell}/\lambda_j$ and deduce the
+universal harmonic-mean bound
+$c(\theta, u, n) \le 2 n \exp(-(\theta/e)\, n u / (n + u))$ for all
+$\theta \in (0, 1)$, $u > 0$, and $n \ge 2$, which extends to every closed
+strip $[\sigma_0, 1] \times i\R$ when $u \ge \frac{2\sigma_0}{1 - \sigma_0} n$.
+Saddle-point optimization gives
+$\inf_{u \ge 1} c(\theta, u, n) \le 2 n e^{-\beta_*(\theta) n}$, where
+$\beta_*(\theta) = \theta \kappa_*(\theta) \in (\theta/e, \min(\theta, e^{-1}))$
+and $(1 - \theta)\kappa_*(\theta) - \log \kappa_*(\theta) = 1$, together with
+$\limsup_{u \to \infty} u^{-1} \log \inf_{n \ge 1} c(\theta, u, n) \le -\theta$.
+Second, a self-contained discrete-Cauchy proof of Tur\'an's second main theorem
+gives $c(\theta, u, n) \ge \frac{4}{n}\bigl(\frac{1 - \theta}{8 e (2 - \theta)}\bigr)^n$
+for all $u > 0$ and $n \ge 1$, so $-\frac{1}{n}\log \inf_{u \ge 1} c(\theta, u, n)
+= \Theta_\theta(1)$. Third, on the critical line $\rmRe\,\lambda_j = 1$, we
+prove the Poisson limit and strict minimax identity
+$\inf_{d > 0} \sup_{\ell \in [\theta u, u]} L_d(\ell) =
+\min\bigl(1, \frac{u}{1 - e^{-u}} e^{-\theta u}\bigr)$ for symmetric arithmetic
+progressions $\lambda_k = 1 + i k d$, refuting polynomial lower bounds even on
+$\rmRe\,\lambda_j = 1$. Finally, for $n = 2$, we establish the dual phase
+transitions $(\forall u > 0,\; c(\theta, u, 2) = 1) \iff \theta \le 1/3$ and
+$(\forall u > 0,\; \ccrit(\theta, u, 2) = 1) \iff \theta \le 1/2$, with
+$\lim_{u \to \infty} \ccrit(\theta, u, 2) =
+2 \sin\bigl(\frac{\pi(1 - \theta)}{2(1 + \theta)}\bigr)$ for
+$\theta \in (1/2, 1)$. All results are formalized and verified in Lean 4 using
+Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Background and problem formulation}\label{subsec:bg}
+
+Tur\'an's power-sum theory measures how small a finite exponential sum
+$\sum_{j=0}^{n-1} b_j e^{\lambda_j \ell}$ can remain across an interval
+$[\theta u, u]$ with $0 < \theta < 1$ and $u > 0$
+\cite{Caceres2026,KolesnikStraus1983,Montgomery1994,SosTuran1955,Turan1984}.
+For an integer $n \ge 1$, call a tuple
+$\lambda = (\lambda_0, \ldots, \lambda_{n-1}) \in \C^n$ \emph{admissible}
+(\leandecl{IsAdmissible}{124}) if
+\[
+  \lambda_0 = 1 \qquad \text{and} \qquad 0 < \rmRe\,\lambda_j \le 1
+  \quad (0 \le j < n),
+\]
+and denote the set of admissible $n$-tuples by $\cA_n$. For
+$\sigma_0 \in (0, 1]$, let $\cA_n(\sigma_0) \subset \cA_n$ be the subset of
+\emph{$\sigma_0$-strip admissible} tuples (\leandecl{IsStripAdmissible}{130})
+satisfying $\sigma_0 \le \rmRe\,\lambda_j \le 1$ for all $0 \le j < n$, and let
+$\Acrit = \cA_n(1)$ be the set of \emph{critical-line admissible} tuples
+(\leandecl{IsCriticalLineAdmissible}{136}) satisfying $\rmRe\,\lambda_j = 1$
+for all $0 \le j < n$. In the second main theorem of S\'os and Tur\'an
+\cite{SosTuran1955} (with sharp constant $8 e$ proved by Kolesnik and Straus
+\cite{KolesnikStraus1983}; see also
+\cite{BalkemaTijdeman1973,Caceres2026,Makai1964,Montgomery1994,Turan1984}),
+every unit-weight sum with $\lambda \in \cA_n$ satisfies the scale-invariant
+lower bound
+\[
+  \sup_{\ell \in [\theta u, u]} e^{-\ell}
+    \biggl|\sum_{j=0}^{n-1} e^{\lambda_j \ell}\biggr|
+  \ge \biggl(\frac{1 - \theta}{8 e}\biggr)^n,
+\]
+and Makai \cite{Makai1964} proved that an exponential factor $e^{-c(\theta) n}$
+cannot be avoided for general coefficients and frequencies. On MathOverflow,
+Pedro Caceres \cite{Caceres2026} studied the \emph{inverse-weighted} sum
+(\leandecl{expSum}{141} and \leandecl{normExpSum}{145})
+\[
+  F_\lambda(\ell) = \sum_{j=0}^{n-1} \frac{e^{\lambda_j \ell}}{\lambda_j},
+  \qquad
+  \Ftil_\lambda(\ell) = e^{-\ell} |F_\lambda(\ell)|
+  = \biggl|\sum_{j=0}^{n-1} \frac{e^{(\lambda_j - 1)\ell}}{\lambda_j}\biggr|,
+\]
+along with its supremum (\leandecl{normSup}{153}) and the three extremal
+constants (\leandecl{turanConst}{157}, the strip variant
+\leandecl{stripTuranConst}{161}, and \leandecl{critTuranConst}{165}):
+\begin{align*}
+  M_{\theta, u}(\lambda)
+  &= \sup_{\ell \in [\theta u, u]} \Ftil_\lambda(\ell),
+  &
+  c(\theta, u, n)
+  &= \inf_{\lambda \in \cA_n} M_{\theta, u}(\lambda), \\
+  c_{\sigma_0}(\theta, u, n)
+  &= \inf_{\lambda \in \cA_n(\sigma_0)} M_{\theta, u}(\lambda),
+  &
+  \ccrit(\theta, u, n)
+  &= \inf_{\lambda \in \Acrit} M_{\theta, u}(\lambda).
+\end{align*}
+
+Every $\lambda \in \cA_n$ obeys $\lambda_j \ne 0$ and
+$\rmRe(1/\lambda_j) = (\rmRe\,\lambda_j)/|\lambda_j|^2 > 0$, so every partial
+sum of the weights $b_j = 1/\lambda_j$ containing the leading index $0$ has
+modulus at least $1$, and $e^{-\ell} F_\lambda(\ell)$ represents an
+exponentially weighted backward Laplace average of the unit-weight sum
+$Q_\lambda(s) = \sum_{j=0}^{n-1} e^{(\lambda_j - 1) s}$
+(Proposition~\ref{prop:struct}). Conversely, large imaginary parts
+$|\rmIm\,\lambda_j| \gg 1$ are damped by $1/\lambda_j$, whereas small real
+parts $0 < \rmRe\,\lambda_j \ll 1$ amplify $1/\lambda_j$ at the cost of faster
+exponential decay $e^{(\rmRe\,\lambda_j - 1)\ell}$. Sampling along an
+arithmetic progression directly gives a uniform-in-$u$ lower bound exponential
+in $n$, whereas small-$n$ numerics and uncalibrated critical-line progressions
+$\lambda_k = 1 + i k d$ showed much slower decay, motivating the following
+problem.
+
+\begin{problem}[Pedro Caceres \cite{Caceres2026}, November 6, 2026]
+\label{prob:caceres}
+Determine whether for every $\theta \in (0, 1)$ there exist constants
+$C = C(\theta) > 0$ and $A = A(\theta) > 0$ such that
+\[
+  M_{\theta, u}(\lambda) \ge C (u n)^{-A}
+\]
+for all real $u \ge 1$, all integers $n \ge 1$, and all $\lambda \in \cA_n$
+(equivalently, $c(\theta, u, n) \ge C (u n)^{-A}$ for all $u \ge 1$ and
+$n \ge 1$), or whether an explicit family of configurations forces exponential
+decay.
+\end{problem}
+
+Repeated frequencies are allowed in $\cA_n$, rendering $n \mapsto c(\theta, u, n)$
+and $n \mapsto \ccrit(\theta, u, n)$ antitone (Proposition~\ref{prop:struct});
+at the same time, every upper-bound construction below has pairwise distinct
+frequencies, so the negative resolution and all upper bounds apply verbatim to
+distinct tuples as well.
+
+\subsection{Main results}\label{subsec:results}
+
+We resolve Problem~\ref{prob:caceres} negatively for every $\theta \in (0, 1)$
+--- on the full strip $(0, 1] \times i\R$, on every closed sub-strip
+$[\sigma_0, 1] \times i\R$ with $\sigma_0 \in (0, 1)$, and on the critical line
+$\rmRe\,\lambda_j = 1$ --- and determine the governing regimes across the
+$(u, n)$-plane.
+
+Our explicit strip family is the \emph{inverted horocycle}
+(\leandecl{horocycleConfig}{620}), namely the $n$-tuple
+$\Lambda_{n, \rho} = (\lambda_0, \ldots, \lambda_{n-1})$ defined for $n \ge 1$ and $\rho \in (0, 1)$
+by
+\begin{equation}\label{eq:def-horo}
+  \lambda_j = \frac{1 - \rho}{1 - \rho \zeta_n^j},
+  \qquad \zeta_n = e^{2\pi i / n}
+  \qquad (0 \le j < n).
+\end{equation}
+The M\"obius map $w \mapsto (1 - \rho)/(1 - w)$ carries the circle $|w| = \rho$
+onto the Euclidean circle centered at $1/(1 + \rho)$ of radius
+$\rho/(1 + \rho)$, internally tangent to $\rmRe\,z = 1$ at $\lambda_0 = 1$,
+with leftmost point $(1 - \rho)/(1 + \rho)$ when $n$ is even. Its reciprocals
+$1/\lambda_j = (1 - \rho \zeta_n^j)/(1 - \rho)$ form a regular $n$-gon, while
+\[
+  (\lambda_j - 1)\ell
+  = -\rho \ell + (1 - \rho)\ell \cdot \frac{\rho \zeta_n^j}{1 - \rho \zeta_n^j}
+\]
+matches the exponential generating kernel of the Laguerre polynomials.
+Summing over $\zeta_n^j$ cancels the first $n - 1$ nonconstant harmonics and
+leaves a positive real series.
+
+\begin{theorem}[Inverted-horocycle identity and two-sided sandwich]
+\label{thm:horo}
+Let $n \ge 2$ and $\rho \in (0, 1)$. Then $\Lambda_{n, \rho}$ consists of $n$
+pairwise distinct, conjugate-symmetric frequencies in
+$\cA_n\bigl(\frac{1 - \rho}{1 + \rho}\bigr)$ on the circle
+$\bigl|z - \frac{1}{1 + \rho}\bigr| = \frac{\rho}{1 + \rho}$ with
+$\rmRe(1/\lambda_j) \ge 1$. For $k \ge 2$ and $s \in \R$, set
+\textup{(}\leandecl{laguerreCoeff}{625}\textup{)}
+\begin{equation}\label{eq:def-ck}
+  c_k(s) = \sum_{r=2}^{k} \binom{k - 2}{r - 2} \frac{s^r}{r!}.
+\end{equation}
+Then $c_k(s) > 0$ for all $k \ge 2$ and $s > 0$, the expansion
+$(1 - t)\exp\bigl(\frac{s t}{1 - t}\bigr)
+= 1 + (s - 1)t + \sum_{k=2}^{\infty} c_k(s) t^k$ converges absolutely for
+$|t| < 1$, and every $\ell \in \R$ satisfies
+\begin{equation}\label{eq:horo-series}
+  e^{-\ell} F_{\Lambda_{n, \rho}}(\ell)
+  = \frac{n}{1 - \rho} e^{-\rho \ell}
+    \biggl(1 + \sum_{m=1}^{\infty}
+      c_{m n}\bigl((1 - \rho)\ell\bigr) \rho^{m n}\biggr)
+  \in (0, \infty).
+\end{equation}
+Consequently, for every $R \in (\rho, 1)$ and every $\ell > 0$,
+\begin{equation}\label{eq:horo-sandwich}
+  \frac{n}{1 - \rho} e^{-\rho \ell}
+  < \Ftil_{\Lambda_{n, \rho}}(\ell)
+  < \frac{n}{1 - \rho} e^{-\rho \ell}
+    + n\,\frac{1 - R}{1 - \rho} \biggl(\frac{\rho}{R}\biggr)^n
+      \exp\biggl(\frac{R - \rho}{1 - R}\,\ell\biggr).
+\end{equation}
+\end{theorem}
+
+Choosing the Cauchy radius $R = \frac{n}{n + u}$ and setting
+$\rho = \kappa \frac{n}{n + u}$ reduces the tail factor
+$(\rho/R)^n e^{((R - \rho)/(1 - R)) u}$ to $(\kappa e^{1 - \kappa})^n$, giving
+both a closed harmonic-mean bound and an optimized saddle-point rate.
+
+\begin{theorem}[Harmonic-mean bound, saddle-point rate, and disproof]
+\label{thm:disproof}
+Let $\theta \in (0, 1)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Universal harmonic-mean bound.} For every $u > 0$ and every integer
+  $n \ge 2$, the distinct-frequency tuple $\Lambda_{n, \rho}$ with
+  $\rho = \frac{e^{-1} n}{n + u}$ satisfies
+  \begin{equation}\label{eq:harm-bound}
+    c(\theta, u, n) \le M_{\theta, u}(\Lambda_{n, \rho})
+    \le 2 n \exp\biggl(-\frac{\theta}{e} \cdot \frac{n u}{n + u}\biggr).
+  \end{equation}
+  For every $\sigma_0 \in (0, 1)$, the same tuple lies in $\cA_n(\sigma_0)$
+  whenever $u \ge \frac{2\sigma_0}{1 - \sigma_0} n$, so
+  $c_{\sigma_0}(\theta, u, n) \le 2 n \exp\bigl(-\frac{\theta}{e}
+  \frac{n u}{n + u}\bigr)$ in that region.
+\item \emph{Saddle-point rate in $n$.} For every $\alpha \in (0, 1)$, the
+  equation $(1 - \alpha)\kappa - \log \kappa = 1$ admits a unique root
+  $\kappa_*(\alpha) \in (e^{-1}, 1)$, and
+  $\beta_*(\alpha) = \alpha \kappa_*(\alpha)
+  = \kappa_*(\alpha) - 1 - \log \kappa_*(\alpha)$ is strictly increasing on
+  $(0, 1)$ with $\alpha/e < \beta_*(\alpha) < \min(\alpha, e^{-1})$,
+  $\lim_{\alpha \to 0^+} \kappa_*(\alpha) = 1$, and
+  $\lim_{\alpha \to 1^-} \kappa_*(\alpha) = e^{-1}$. For every $u > 0$ and
+  $n \ge 2$, putting $\alpha = \theta u / (n + u)$,
+  \begin{equation}\label{eq:saddle-bound}
+    c(\theta, u, n)
+    \le \frac{n + 2 u}{(1 - \kappa_*(\alpha)) n + u}\, n\,
+        e^{-\beta_*(\alpha) n}.
+  \end{equation}
+  Hence $\inf_{u \ge 1} c(\theta, u, n) \le 2 n e^{-\beta_*(\theta) n}$ for all
+  $n \ge 2$, and for every $\varepsilon > 0$ there exists $\gamma \ge 1$ such
+  that $c(\theta, u, n) \le 3 n e^{-(\beta_*(\theta) - \varepsilon) n}$ for all
+  $n \ge 2$ and $u \ge \gamma n$.
+\item \emph{Full $-\theta u$ decay in $u$.} For all $\rho \in (0, 1)$ and
+  $u > 0$, setting $n = \max(2, \lceil 4 u / (1 - \rho)\rceil)$ yields
+  $c(\theta, u, n) \le \frac{2}{1 - \rho} n e^{-\rho \theta u}$. Thus for every
+  $\varepsilon > 0$ there exists $U \ge 1$ such that
+  $\inf_{n \ge 1} c(\theta, u, n) \le e^{-(\theta - \varepsilon) u}$ for all
+  $u \ge U$.
+\item \emph{Disproof of Problem~\ref{prob:caceres}.} For every
+  $\theta \in (0, 1)$ and every $\sigma_0 \in (0, 1)$, there do not exist
+  $C > 0$ and $A > 0$ such that $c_{\sigma_0}(\theta, u, n) \ge C (u n)^{-A}$
+  for all $u \ge 1$ and $n \ge 1$; in particular, no such constants exist for
+  $c(\theta, u, n)$, resolving Problem~\ref{prob:caceres} in the negative.
+\end{enumerate}
+\end{theorem}
+
+Conversely, at any fixed $n \ge 1$, $c(\theta, u, n)$ remains bounded away from
+$0$ uniformly in $u > 0$ by a self-contained version of Tur\'an's second main
+theorem.
+
+\begin{theorem}[Self-contained Tur\'an lower bound and uniform exponential law]
+\label{thm:turan}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Tur\'an's second main theorem.} For all integers $N \ge 1$ and
+  $M \ge 0$, all $b_0, \ldots, b_{N-1} \in \C$, and all
+  $z_0, \ldots, z_{N-1} \in \C$ with
+  $1 = |z_0| \ge |z_1| \ge \dots \ge |z_{N-1}|$, writing
+  $S_{\min} = \min_{0 \le k < N} \bigl|\sum_{j=0}^{k} b_j\bigr|$, there exists
+  an integer $\nu \in [M + 1, M + N]$ such that
+  \begin{equation}\label{eq:turan-smt}
+    \biggl|\sum_{j=0}^{N-1} b_j z_j^\nu\biggr|
+    \ge \frac{4}{N} \biggl(\frac{N}{8 e (M + 2 N)}\biggr)^N S_{\min}.
+  \end{equation}
+\item \emph{Uniform lower bound and logarithmic sandwich.} For all
+  $\theta \in (0, 1)$, $u > 0$, and integers $n \ge 1$,
+  \begin{equation}\label{eq:turan-unif}
+    c(\theta, u, n)
+    \ge \frac{4}{n} \biggl(\frac{1 - \theta}{8 e (2 - \theta)}\biggr)^n
+    \ge 2 \biggl(\frac{1 - \theta}{10 e (2 - \theta)}\biggr)^n > 0.
+  \end{equation}
+  Together with Theorem~\ref{thm:disproof}\textup{(2)},
+  $c_\infty(\theta, n) = \inf_{u \ge 1} c(\theta, u, n)$ obeys, for all
+  $n \ge 2$,
+  \begin{equation}\label{eq:log-sandwich}
+    -\log\biggl(\frac{10 e (2 - \theta)}{1 - \theta}\biggr)
+    \le \frac{\log c_\infty(\theta, n)}{n}
+    \le -\beta_*(\theta) + \frac{\log(2 n)}{n}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorems~\ref{thm:disproof}(1) and \ref{thm:turan}(2) show that
+$\log(1/c(\theta, u, n))$ is controlled by $\min(n, u) \asymp \frac{n u}{n + u}$:
+fixing $n$ yields a positive $u$-uniform floor, whereas sending
+$\min(n, u) \to \infty$ (for instance along $u = n$) forces exponential decay
+in $\min(n, u)$.
+
+On the critical line $\rmRe\,\lambda_j = 1$, where the horocycle radius
+collapses ($\rho \to 0$), consider the symmetric $(2 m + 1)$-term arithmetic
+progression $\rmAP_{m, d}$ (\leandecl{regularAPConfig}{3961}) with frequencies
+$\{1 + i k d : -m \le k \le m\}$ ($d > 0$, $\lambda_0 = 1$) and period
+$T = 2\pi / d$. Whereas $d \ge 2\pi / ((1 - \theta) u)$ places a Poisson jump
+inside $[\theta u, u]$ and keeps $M_{\theta, u}(\rmAP_{m, d}) > 1$, choosing
+$T$ slightly larger than $u$ traps $[\theta u, u]$ inside the single decay arc
+$(0, T)$ and yields exponential decay in $u$ on $\rmRe\,\lambda_j = 1$.
+
+\begin{theorem}[Critical-line Poisson limit and strict minimax]
+\label{thm:poisson}
+Let $d > 0$, put $T = 2\pi / d$, and define the $T$-periodic function
+\textup{(}\leandecl{poissonLimit}{3973}\textup{)}
+\begin{equation}\label{eq:def-Ld}
+  L_d(\ell) =
+  \begin{cases}
+    \dfrac{T}{1 - e^{-T}} \cdot \dfrac{1 + e^{-T}}{2},
+      & \ell \in T\Z, \\[8pt]
+    \dfrac{T}{1 - e^{-T}}
+      \exp\bigl(-(\ell - \lfloor \ell / T \rfloor T)\bigr),
+      & \ell \notin T\Z.
+  \end{cases}
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Uniform error and pointwise limit.} For every compact
+  $[a, b] \subset (0, T)$ there exists $K > 0$ such that both
+  $\bigl|\rmRe\bigl(e^{-\ell} F_{\rmAP_{m, d}}(\ell)\bigr)
+  - \frac{T}{1 - e^{-T}} e^{-\ell}\bigr| \le \frac{K}{m + 1}$ and
+  $\bigl|\Ftil_{\rmAP_{m, d}}(\ell)
+  - \frac{T}{1 - e^{-T}} e^{-\ell}\bigr| \le \frac{K}{m + 1}$ for all
+  $m \ge 0$ and $\ell \in [a, b]$. For every $\ell \in \R$ (including
+  $\ell \in T\Z$), both $\rmRe\bigl(e^{-\ell} F_{\rmAP_{m, d}}(\ell)\bigr)$ and
+  $\Ftil_{\rmAP_{m, d}}(\ell)$ converge to $L_d(\ell)$ as $m \to \infty$.
+\item \emph{Strict minimax and critical-line decay.} For all
+  $\theta \in (0, 1)$ and $u > 0$, define
+  $S_{\theta, u}(d) = \sup_{\ell \in [\theta u, u]} L_d(\ell)$
+  \textup{(}\leandecl{poissonSup}{3981}\textup{)}. Then
+  $S_{\theta, u}(d) > \min\bigl(1, \frac{u}{1 - e^{-u}} e^{-\theta u}\bigr)$
+  for every $d > 0$, $S_{\theta, u}(d) > 1$ whenever
+  $d \ge 2\pi / ((1 - \theta) u)$ (whence
+  $\liminf_{m \to \infty} M_{\theta, u}(\rmAP_{m, d}) > 1$), and
+  \begin{equation}\label{eq:poisson-minimax}
+    \inf_{d > 0} S_{\theta, u}(d)
+    = \min\biggl(1, \frac{u}{1 - e^{-u}} e^{-\theta u}\biggr),
+    \qquad
+    \inf_{n \ge 1} \ccrit(\theta, u, n)
+    \le \min\biggl(1, \frac{u}{1 - e^{-u}} e^{-\theta u}\biggr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Since $\frac{u}{1 - e^{-u}} e^{-\theta u} \le \frac{e}{e - 1} u e^{-\theta u}$
+for all $u \ge 1$, Problem~\ref{prob:caceres} fails even on $\Acrit$ with
+pairwise distinct ordinates once $n$ grows on the scale $u e^{\theta u}$.
+
+For $n = 1$, $c(\theta, u, 1) = \ccrit(\theta, u, 1) = 1$, so the first
+nontrivial frequency count is $n = 2$. Here the full strip and the critical
+line exhibit distinct cancellation thresholds, at $\theta = 1/3$ and
+$\theta = 1/2$ respectively.
+
+\begin{theorem}[Sharp dual phase transitions for two frequencies]
+\label{thm:n2}
+Let $\theta \in (0, 1)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Full strip $\cA_2$: threshold $\theta = 1/3$.} For every $u > 0$,
+  if $\theta \le 1/3$ then $M_{\theta, u}(\lambda) > 1$ for every
+  $\lambda \in \cA_2$ and $c(\theta, u, 2) = 1$; if $\theta \ge 1/3$ then
+  $M_{\theta, u}(\lambda) > \sin\bigl(\frac{\pi(1 - \theta)}{1 + \theta}\bigr)$
+  for every $\lambda \in \cA_2$, so
+  $c(\theta, u, 2) \ge \sin\bigl(\frac{\pi(1 - \theta)}{1 + \theta}\bigr)$.
+  Conversely, for every $\theta \in (1/3, 1)$ there exist $U \ge 1$ and $c < 1$
+  such that $c(\theta, u, 2) \le c$ for all $u \ge U$. Hence
+  $(\forall u > 0,\; c(\theta, u, 2) = 1) \iff \theta \le 1/3$.
+\item \emph{Critical line $\Atwocrit$: threshold $\theta = 1/2$ and exact
+  limit.} For every $u > 0$, if $\theta \le 1/2$ then
+  $M_{\theta, u}(\lambda) > 1$ for every $\lambda \in \Atwocrit$ and
+  $\ccrit(\theta, u, 2) = 1$; if $\theta \ge 1/2$ then
+  $M_{\theta, u}(\lambda) >
+  2 \sin\bigl(\frac{\pi(1 - \theta)}{2(1 + \theta)}\bigr)$ for every
+  $\lambda \in \Atwocrit$, so
+  $\ccrit(\theta, u, 2) \ge
+  2 \sin\bigl(\frac{\pi(1 - \theta)}{2(1 + \theta)}\bigr)$. Moreover, for every
+  $\theta \in (1/2, 1)$,
+  \begin{equation}\label{eq:n2-crit-lim}
+    \lim_{u \to \infty} \ccrit(\theta, u, 2)
+    = 2 \sin\biggl(\frac{\pi(1 - \theta)}{2(1 + \theta)}\biggr) < 1,
+  \end{equation}
+  and hence $(\forall u > 0,\; \ccrit(\theta, u, 2) = 1) \iff \theta \le 1/2$.
+\end{enumerate}
+\end{theorem}
+
+Writing $\alpha = \frac{\pi(1 - \theta)}{2(1 + \theta)} \in (0, \pi/2)$, the
+strict inequality $2 \sin\alpha > 2 \sin\alpha \cos\alpha = \sin(2\alpha)$
+reflects the freedom in $\cA_2$ to damp the second amplitude
+$r(\ell) = e^{(x - 1)\ell}/\sqrt{x^2 + y^2}$ with $0 < x < 1$ toward
+$\cos\alpha$ instead of $1$. Table~\ref{tab:constants} lists representative
+numerical values from Theorems~\ref{thm:disproof}, \ref{thm:turan}, and
+\ref{thm:n2}.
+
+\begin{table}[ht]
+\centering
+\caption{Quantitative constants from Theorems~\ref{thm:disproof},
+\ref{thm:turan}, and \ref{thm:n2} across representative $\theta \in (0, 1)$,
+rounded to six decimal places.}\label{tab:constants}
+\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$\theta$ & $\theta / e$ & $\kappa_*(\theta)$ & $\beta_*(\theta)$ &
+$\log\frac{8 e (2 - \theta)}{1 - \theta}$ & $\cA_2$ bound &
+$\lim_{u \to \infty} \ccrit(\theta, u, 2)$ \\
+\midrule
+$1/4$ & $0.091970$ & $0.559825$ & $0.139956$ & $3.926739$ & $1.000000$ & $1.000000$ \\
+$1/3$ & $0.122626$ & $0.520472$ & $0.173491$ & $3.995732$ & $1.000000$ & $1.000000$ \\
+$1/2$ & $0.183940$ & $0.463922$ & $0.231961$ & $4.178054$ & $0.866025$ & $1.000000$ \\
+$2/3$ & $0.245253$ & $0.423682$ & $0.282454$ & $4.465736$ & $0.587785$ & $0.618034$ \\
+$3/4$ & $0.275910$ & $0.407314$ & $0.305485$ & $4.688879$ & $0.433884$ & $0.445042$ \\
+$9/10$ & $0.331091$ & $0.382212$ & $0.343991$ & $5.477337$ & $0.164595$ & $0.165159$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Section~\ref{sec:struct} establishes the structural properties and Laplace
+representation; Sections~\ref{sec:horo}--\ref{sec:n2} prove
+Theorems~\ref{thm:horo}--\ref{thm:n2} in order; and Section~\ref{sec:lean}
+summarizes the Lean 4 formalization (Table~\ref{tab:lean}) and remaining open
+quantitative problems.
+
+\section{Structural Properties and Backward Laplace Representation}
+\label{sec:struct}
+
+We record the continuity, attainment, Laplace-integral, and monotonicity
+properties linking $F_\lambda$ and the shifted unit-weight sum
+$Q_\lambda(s) = \sum_{j=0}^{n-1} e^{(\lambda_j - 1) s}$.
+
+\begin{proposition}[Structural identities and monotonicity]\label{prop:struct}
+Let $\theta \le 1$, $u \ge 0$, and $0 < \sigma_0 \le 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every $\lambda \in \C^n$, $\Ftil_\lambda$ is continuous on $\R$,
+  $[\theta u, u]$ is compact and nonempty, and $M_{\theta, u}(\lambda)$ is
+  attained on $[\theta u, u]$. If $\theta \ge 0$ and $\lambda \in \cA_n$, then
+  $0 \le M_{\theta, u}(\lambda) \le \sum_{j=0}^{n-1} |\lambda_j|^{-1}$.
+\item \emph{Backward Laplace identity}
+  \textup{(}\leandecl{backward\_average\_laplace\_integral}{273}\textup{)}. For
+  every $\lambda \in \C^n$ with $\rmRe\,\lambda_j > 0$ for all $j$ and every
+  $\ell \in \R$, $t \mapsto e^{-t} Q_\lambda(\ell - t)$ is Bochner integrable
+  on $(0, \infty)$ and
+  \[
+    \int_0^{\infty} e^{-t} Q_\lambda(\ell - t)\, dt
+    = e^{-\ell} F_\lambda(\ell).
+  \]
+\item \emph{Hierarchy and monotonicity}:
+  for every $n \ge 0$,
+  $0 \le c(\theta, u, n) \le c_{\sigma_0}(\theta, u, n)
+  \le \ccrit(\theta, u, n)$. For $1 \le n_1 \le n_2$,
+  $c(\theta, u, n_2) \le c(\theta, u, n_1)$ and
+  $\ccrit(\theta, u, n_2) \le \ccrit(\theta, u, n_1)$. For
+  $\theta_1 \le \theta_2 \le 1$,
+  $c(\theta_2, u, n) \le c(\theta_1, u, n)$ and
+  $\ccrit(\theta_2, u, n) \le \ccrit(\theta_1, u, n)$. Finally,
+  $c(\theta, u, 1) = \ccrit(\theta, u, 1) = 1$, and hence
+  $c(\theta, u, n) \le c_{\sigma_0}(\theta, u, n)
+  \le \ccrit(\theta, u, n) \le 1$ for all $n \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Continuity of $F_\lambda$ and $\Ftil_\lambda$ is immediate, and
+$\theta u \le u$ makes $[\theta u, u]$ compact and nonempty. For $\theta \ge 0$,
+$\lambda \in \cA_n$, and $\ell \in [\theta u, u] \subset [0, \infty)$, one has
+$(\rmRe\,\lambda_j - 1)\ell \le 0$ and
+$|e^{(\lambda_j - 1)\ell}/\lambda_j| \le |\lambda_j|^{-1}$, so the triangle
+inequality yields the bound.
+
+(2) For each $0 \le j < n$,
+$e^{-t} e^{(\lambda_j - 1)(\ell - t)} = e^{(\lambda_j - 1)\ell} e^{-\lambda_j t}$.
+Since $|e^{-\lambda_j t}| = e^{-(\rmRe\,\lambda_j) t}$ with
+$\rmRe\,\lambda_j > 0$, $t \mapsto e^{-\lambda_j t}$ is integrable on
+$(0, \infty)$ with antiderivative $-\lambda_j^{-1} e^{-\lambda_j t}$ vanishing
+as $t \to +\infty$, giving $\int_0^\infty e^{-\lambda_j t}\, dt = 1/\lambda_j$.
+Multiplying by $e^{(\lambda_j - 1)\ell}$ and summing over $j$ gives
+$e^{-\ell} F_\lambda(\ell)$.
+
+(3) The inclusions $\Acrit \subset \cA_n(\sigma_0) \subset \cA_n$ and
+$M_{\theta, u} \ge 0$ give $0 \le c \le c_{\sigma_0} \le \ccrit$, while
+$[\theta_2 u, u] \subset [\theta_1 u, u]$ gives antitonicity in $\theta$. For
+$n = 1$, the sole tuple $\lambda_0 = 1$ has $\Ftil_\lambda \equiv 1$, so
+$c(\theta, u, 1) = \ccrit(\theta, u, 1) = 1$. For $1 \le n_1 \le n_2$, put
+$d = n_2 - n_1$; given $\lambda \in \cA_{n_1}$ (or $\cA_{n_1}^{\rmcrit}$) and
+$\varepsilon > 0$, appending $d$ copies of $1 + i Y$ with
+$Y > 0$ and $d / \sqrt{1 + Y^2} \le \varepsilon$ produces
+$\widetilde{\lambda} \in \cA_{n_2}$ (or $\cA_{n_2}^{\rmcrit}$) satisfying
+\[
+  \Ftil_{\widetilde{\lambda}}(\ell)
+  \le \Ftil_\lambda(\ell) + \sum_{r=0}^{d-1} \biggl|\frac{e^{i Y \ell}}{1 + i Y}\biggr|
+  = \Ftil_\lambda(\ell) + \frac{d}{\sqrt{1 + Y^2}}
+  \le M_{\theta, u}(\lambda) + \varepsilon
+\]
+for all $\ell \in \R$. Taking the supremum over $[\theta u, u]$, sending
+$\varepsilon \to 0^+$, and taking the infimum over $\lambda$ yields both
+monotonicity inequalities in $n$, and in particular
+$\ccrit(\theta, u, n) \le \ccrit(\theta, u, 1) = 1$ for $n \ge 1$.
+\end{proof}
+
+In Proposition~\ref{prop:struct}(2), when $\rmRe\,\lambda_j < 1$ the factor
+$e^{(\lambda_j - 1)(\ell - t)}$ grows as $e^{(1 - \rmRe\,\lambda_j) t}$ for
+$t \to +\infty$, damped against $e^{-t}$ with net decay rate
+$\rmRe\,\lambda_j > 0$; the inverted horocycle exploits this balance algebraically.
+
+\section{The Inverted-Horocycle Family and Positive Laguerre Series}
+\label{sec:horo}
+
+\begin{proof}[Proof of Theorem~\ref{thm:horo}]
+Recall $\Lambda_{n, \rho}$ from \eqref{eq:def-horo} with $n \ge 2$ and
+$\rho \in (0, 1)$. For $j = 0$, $\zeta_n^0 = 1$ gives $\lambda_0 = 1$. Putting
+$\theta_j = 2\pi j / n$ and $w_j = \rho \zeta_n^j$, we have
+$|1 - w_j|^2 = 1 - 2\rho \cos\theta_j + \rho^2 \ge (1 - \rho)^2 > 0$,
+$\rmRe\,\lambda_j = (1 - \rho)(1 - \rho\cos\theta_j)/|1 - w_j|^2$, and hence
+\[
+  1 - \rmRe\,\lambda_j
+  = \frac{\rho(1 - \cos\theta_j)(1 + \rho)}{1 - 2\rho\cos\theta_j + \rho^2}
+  \ge 0,
+  \quad
+  \rmRe\,\lambda_j - \frac{1 - \rho}{1 + \rho}
+  = \frac{2\rho(1 - \rho)(1 + \cos\theta_j)}{(1 + \rho)(1 - 2\rho\cos\theta_j + \rho^2)}
+  \ge 0,
+\]
+with $(1 - \rho)/(1 + \rho) > 0$, so
+$\Lambda_{n, \rho} \in \cA_n\bigl(\frac{1 - \rho}{1 + \rho}\bigr)$. Moreover
+\[
+  \lambda_j - \frac{1}{1 + \rho}
+  = \frac{\rho}{1 + \rho} \cdot \frac{\zeta_n^j - \rho}{1 - \rho \zeta_n^j}
+\]
+and $|\zeta_n^j - \rho|^2 = |1 - \rho \zeta_n^j|^2$, giving
+$\bigl|\lambda_j - \frac{1}{1 + \rho}\bigr| = \frac{\rho}{1 + \rho}$. Equality
+$\lambda_j = \lambda_k$ forces $\zeta_n^j = \zeta_n^k$ and thus $j = k$ for
+$0 \le j, k < n$; also $\overline{\zeta_n^j} = \zeta_n^{(n - j) \bmod n}$ gives
+$\overline{\lambda_j} = \lambda_{(n - j) \bmod n}$, and
+$\rmRe(1/\lambda_j) = (1 - \rho\cos\theta_j)/(1 - \rho) \ge 1$.
+
+Now take $G_s(t) = (1 - t)\exp\bigl(\frac{s t}{1 - t}\bigr)$ for $s \in \R$ and
+$|t| < 1$, and $c_k(s)$ from \eqref{eq:def-ck} for $k \ge 2$. When $s > 0$,
+every summand in \eqref{eq:def-ck} is positive and $r = 2$ occurs, so
+$c_k(s) > 0$ (and $c_k(s) \ge 0$ for $s \ge 0$). Expanding the exponential and
+applying the negative binomial series
+$(1 - t)^{-m} = \sum_{q=0}^{\infty} \binom{q + m - 1}{m - 1} t^q$ for $m \ge 1$
+and $|t| < 1$ (proved inductively via Cauchy products and Pascal's identity)
+gives $1 - t$ at $r = 0$, $s t$ at $r = 1$, and for each $r \ge 2$
+\[
+  \frac{s^r}{r!} t^r (1 - t)^{-(r - 1)}
+  = \sum_{k=r}^{\infty} \binom{k - 2}{r - 2} \frac{s^r}{r!} t^k.
+\]
+For $|t| = r_0 < 1$, the double sum of moduli equals
+$(1 - r_0) \sum_{r=2}^{\infty} \frac{1}{r!} \bigl(\frac{|s| r_0}{1 - r_0}\bigr)^r
+\le (1 - r_0) \exp\bigl(\frac{|s| r_0}{1 - r_0}\bigr) < \infty$, so Fubini's
+theorem yields the absolutely convergent expansion
+\[
+  (1 - t)\exp\biggl(\frac{s t}{1 - t}\biggr)
+  = 1 + (s - 1) t + \sum_{k=2}^{\infty} c_k(s) t^k
+  \qquad (|t| < 1).
+\]
+
+For $n \ge 2$, $\rho \in (0, 1)$, and $\ell \in \R$, put $s = (1 - \rho)\ell$
+and $t_j = \rho \zeta_n^j$, so $|t_j| = \rho < 1$,
+$1/\lambda_j = (1 - t_j)/(1 - \rho)$, and
+$(\lambda_j - 1)\ell = \frac{t_j - \rho}{1 - t_j}\ell
+= -\rho \ell + \frac{s t_j}{1 - t_j}$. Hence
+\[
+  \frac{e^{(\lambda_j - 1)\ell}}{\lambda_j}
+  = \frac{e^{-\rho \ell}}{1 - \rho}
+    \biggl(1 + (s - 1) t_j + \sum_{k=2}^{\infty} c_k(s) t_j^k\biggr).
+\]
+Summing over $0 \le j < n$ and applying $\sum_{j=0}^{n-1} \zeta_n^{j k} = n$ if
+$n \mid k$ and $0$ otherwise --- with $n \nmid 1$ since $n \ge 2$, eliminating
+$(s - 1) t_j$ --- yields \eqref{eq:horo-series} with
+$\sum_{m=1}^{\infty} |c_{m n}(s)| \rho^{m n} < \infty$.
+
+Finally, let $\ell > 0$ and $R \in (\rho, 1)$, so $s > 0$ and $c_{m n}(s) > 0$
+for every $m \ge 1$ (since $m n \ge n \ge 2$). In particular the series in
+\eqref{eq:horo-series} is strictly positive (already $c_n(s)\rho^n > 0$), so
+$e^{-\ell} F_{\Lambda_{n, \rho}}(\ell) = \Ftil_{\Lambda_{n, \rho}}(\ell)
+> \frac{n}{1 - \rho} e^{-\rho \ell}$. For the upper bound, since
+$0 < \rho / R < 1$ and $(1 - R) + s R > 0$,
+\begin{align*}
+  \sum_{m=1}^{\infty} c_{m n}(s) \rho^{m n}
+  &\le \biggl(\frac{\rho}{R}\biggr)^n \sum_{k=2}^{\infty} c_k(s) R^k \\
+  &= \biggl(\frac{\rho}{R}\biggr)^n
+     \biggl((1 - R)\exp\biggl(\frac{s R}{1 - R}\biggr) - (1 - R) - s R\biggr)
+   < (1 - R)\biggl(\frac{\rho}{R}\biggr)^n
+     \exp\biggl(\frac{s R}{1 - R}\biggr).
+\end{align*}
+Multiplying by $\frac{n}{1 - \rho} e^{-\rho \ell}$ and noting
+$-\rho \ell + \frac{(1 - \rho) R}{1 - R}\ell = \frac{R - \rho}{1 - R}\ell$
+gives \eqref{eq:horo-sandwich}.
+\end{proof}
+
+\section{Harmonic-Mean Bound, Saddle-Point Rate, and Disproof}
+\label{sec:disproof}
+
+\begin{lemma}[One-parameter horocycle estimate,
+  \leandecl{horocycle\_kappa\_normSup\_le}{1468}]
+\label{lem:kappa}
+For all $\theta \in (0, 1)$, $u > 0$, $\kappa \in (0, 1)$, and $n \ge 2$,
+setting $\rho = \frac{\kappa n}{n + u} \in (0, 1)$ gives
+\[
+  M_{\theta, u}(\Lambda_{n, \rho})
+  \le \frac{n}{1 - \rho}
+    \biggl(\exp\biggl(-\theta \kappa \frac{n u}{n + u}\biggr)
+      + \frac{u}{n + u} \bigl(\kappa e^{1 - \kappa}\bigr)^n\biggr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $R = \frac{n}{n + u} \in (\rho, 1)$, so $\rho / R = \kappa$,
+$1 - R = \frac{u}{n + u}$, and $\frac{R - \rho}{1 - R} = \frac{(1 - \kappa) n}{u}$.
+For every $\ell \in [\theta u, u]$, $-\rho \ell \le -\theta \kappa \frac{n u}{n + u}$
+and $\frac{R - \rho}{1 - R}\ell \le (1 - \kappa) n$; applying
+\eqref{eq:horo-sandwich} and taking the supremum over $[\theta u, u]$ proves
+the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disproof}]
+(1) Take $\kappa = e^{-1} \in (0, 1)$ in Lemma~\ref{lem:kappa}, so
+$\rho = \frac{e^{-1} n}{n + u}$ and
+$(\kappa e^{1 - \kappa})^n = e^{-n/e} \le
+\exp\bigl(-\frac{\theta}{e}\frac{n u}{n + u}\bigr)$ since $\theta < 1$ and
+$\frac{u}{n + u} < 1$. Because $e > 2$ implies $e^{-1} \le 1/2$, the prefactor
+$\frac{1 + u/(n + u)}{1 - \rho} = \frac{n + 2 u}{(1 - e^{-1}) n + u}$ is at
+most $2$, yielding \eqref{eq:harm-bound}. If $\sigma_0 \in (0, 1)$ and
+$u \ge \frac{2\sigma_0}{1 - \sigma_0} n$, then
+$n + u \ge \frac{1 + \sigma_0}{1 - \sigma_0} n$, so
+$\rho < \frac{n}{n + u} \le \frac{1 - \sigma_0}{1 + \sigma_0}$, whence
+$\frac{1 - \rho}{1 + \rho} \ge \sigma_0$ and
+$\Lambda_{n, \rho} \in \cA_n(\sigma_0)$ by Theorem~\ref{thm:horo}.
+
+(2) For $\alpha \in (0, 1)$, $g_\alpha(\kappa) = (1 - \alpha)\kappa - \log\kappa$
+has derivative $(1 - \alpha) - \kappa^{-1} < 0$ on $(0, 1]$, with
+$g_\alpha(e^{-1}) = (1 - \alpha) e^{-1} + 1 > 1 > 1 - \alpha = g_\alpha(1)$, so
+a unique $\kappa_*(\alpha) \in (e^{-1}, 1)$ solves
+$g_\alpha(\kappa_*(\alpha)) = 1$ (\leandecl{saddle\_kappa\_exists\_unique}{1631}),
+and $\beta_*(\alpha) = \alpha \kappa_*(\alpha)
+= \kappa_*(\alpha) - 1 - \log\kappa_*(\alpha)$. For $0 < \alpha_1 < \alpha_2 < 1$,
+$g_{\alpha_1}(\kappa_*(\alpha_1)) = 1 = g_{\alpha_2}(\kappa_*(\alpha_2))
+< g_{\alpha_1}(\kappa_*(\alpha_2))$, forcing
+$\kappa_*(\alpha_2) < \kappa_*(\alpha_1)$; since $\psi(t) = t - 1 - \log t$
+decreases strictly on $(0, 1)$,
+$\beta_*(\alpha_1) < \beta_*(\alpha_2)$. Moreover $e^{-1} < \kappa_*(\alpha) < 1$
+gives $\alpha/e < \beta_*(\alpha) < \alpha$ and
+$\beta_*(\alpha) < \psi(e^{-1}) = e^{-1}$, while inverting via
+$\alpha = (r - 1 - \log r)/r$ for $r \in (e^{-1}, 1)$ yields
+$\kappa_*(\alpha) \to 1$ as $\alpha \to 0^+$ and $\kappa_*(\alpha) \to e^{-1}$
+as $\alpha \to 1^-$.
+
+For $u > 0$ and $n \ge 2$, set $\alpha = \frac{\theta u}{n + u} \in (0, 1)$ and
+$\kappa = \kappa_*(\alpha)$. Then $\kappa e^{1 - \kappa} = e^{-\beta_*(\alpha)}$
+and $\exp\bigl(-\theta \kappa \frac{n u}{n + u}\bigr) = e^{-\beta_*(\alpha) n}$,
+so Lemma~\ref{lem:kappa} and
+$\frac{1 + u/(n + u)}{1 - \kappa n/(n + u)} = \frac{n + 2 u}{(1 - \kappa) n + u}$
+yield \eqref{eq:saddle-bound}. As $u \to \infty$ at fixed $n \ge 2$,
+$\alpha \uparrow \theta$, $\beta_*(\alpha) \uparrow \beta_*(\theta)$ by
+continuity of $\kappa_*$ and $\beta_*$, and the prefactor tends to $2$, giving
+$\inf_{u \ge 1} c(\theta, u, n) \le 2 n e^{-\beta_*(\theta) n}$. Given
+$\varepsilon > 0$, pick $\delta > 0$ with
+$\beta_*(\alpha) \ge \beta_*(\theta) - \varepsilon$ on $[\theta - \delta, \theta)$
+and $\gamma \ge 1$ with $\frac{\theta\gamma}{1 + \gamma} \ge \theta - \delta$;
+for all $n \ge 2$ and $u \ge \gamma n$, the prefactor is at most
+$\frac{1 + 2\gamma}{\gamma} \le 3$, yielding
+$c(\theta, u, n) \le 3 n e^{-(\beta_*(\theta) - \varepsilon) n}$.
+
+(3) Fix $\rho \in (0, 1)$ and $u > 0$, put
+$n = \max(2, \lceil 4 u / (1 - \rho)\rceil)$, and choose
+$R = \frac{1 + \rho}{2} \in (\rho, 1)$ in \eqref{eq:horo-sandwich}. Then
+$\frac{R - \rho}{1 - R} = 1$, $\frac{1 - R}{1 - \rho} = \frac{1}{2}$, and
+$\log(\rho/R) \le -(1 - \rho/R) = -\frac{1 - \rho}{1 + \rho} < -\frac{1 - \rho}{2}$,
+so for every $\ell \in [\theta u, u]$,
+$(\rho/R)^n e^\ell \le \exp(-\frac{1 - \rho}{2} n + u) \le e^{-u} \le e^{-\rho\theta u}$
+and $\Ftil_{\Lambda_{n, \rho}}(\ell) \le \bigl(\frac{1}{1 - \rho} + \frac{1}{2}\bigr)
+n e^{-\rho\theta u} \le \frac{2}{1 - \rho} n e^{-\rho\theta u}$. Given
+$\varepsilon > 0$, pick $\rho = \max\bigl(\frac{1}{2},
+1 - \min(\frac{1}{2}, \frac{\varepsilon}{2\theta})\bigr) \in (0, 1)$, so
+$-\rho\theta \le -\theta + \varepsilon/2$. For $u \ge 1$,
+$\frac{2}{1 - \rho} n \le K u$ with
+$K = \frac{2}{1 - \rho}\bigl(\frac{4}{1 - \rho} + 2\bigr)$, and for all
+$u \ge U := \max(1, 8 K / \varepsilon^2)$ one has
+$K u \le \frac{1}{2}(\varepsilon u / 2)^2 \le e^{(\varepsilon/2) u}$, hence
+$\inf_{m \ge 1} c(\theta, u, m) \le e^{-(\theta - \varepsilon) u}$.
+
+(4) Fix $\sigma_0, \theta \in (0, 1)$ and assume
+$c_{\sigma_0}(\theta, u, n) \ge C (u n)^{-A}$ for all $u \ge 1$ and $n \ge 1$,
+with $C, A > 0$. Set $\gamma = \max\bigl(1, \frac{2\sigma_0}{1 - \sigma_0}\bigr)$
+and $\eta = \frac{\theta}{e} \frac{\gamma}{1 + \gamma} > 0$. Applying part (1)
+at $u = \gamma n$ for $n \ge 2$ gives
+$C(\gamma n^2)^{-A} \le 2 n e^{-\eta n}$, or
+$e^{\eta n} \le (2 \gamma^A / C)\, n^{2 A + 1}$. Taking an integer
+$k \ge 2 A + 2$, the bound $e^{\eta n} \ge (\eta n)^k / k!$
+contradicts $n \to \infty$. Since $c \le c_{1/2}$, the same contradiction rules
+out polynomial lower bounds for $c(\theta, u, n)$ and refutes
+Problem~\ref{prob:caceres}.
+\end{proof}
+
+\section{Self-Contained Tur\'an Second Main Theorem and Uniform Lower Bound}
+\label{sec:turan}
+
+To handle arbitrary complex nodes (including repeated or zero nodes) from first
+principles, we combine Chebyshev's minimax inequality with a contour-free
+discrete root-of-unity Cauchy formula, adapting the Dancs--Tur\'an and
+Montgomery polynomial construction \cite{DancsTuran1973,Montgomery1994} (see
+also \cite{BorweinErdelyi1995,KolesnikStraus1983,SosTuran1955,Turan1984}).
+
+\subsection{Chebyshev separation radius and polynomial $\ell^1$-norm}
+\label{subsec:cheb}
+
+Define $T_k \in \R[X]$ by $T_0 = 1$, $T_1 = X$, and
+$T_{k+2} = 2 X T_{k+1} - T_k$, so $T_k(\cos\varphi) = \cos(k\varphi)$,
+$\deg T_k = k$, and $T_k$ has leading coefficient $2^{k-1}$ for $k \ge 1$.
+
+\begin{lemma}[Chebyshev minimax inequality \cite{BorweinErdelyi1995}]
+\label{lem:cheb}
+For every integer $k \ge 1$, every monic $P \in \R[X]$ of degree $k$, and all
+$a < b$,
+\[
+  \sup_{x \in [a, b]} |P(x)| \ge 2 \biggl(\frac{b - a}{4}\biggr)^k.
+\]
+\end{lemma}
+
+\begin{proof}
+Rescaling via $x = \frac{a + b}{2} + \frac{b - a}{2} y$ reduces to
+$[a, b] = [-1, 1]$ and $\max_{y \in [-1, 1]} |P(y)| \ge 2^{1 - k}$. If
+$|P(y)| < 2^{1 - k}$ on $[-1, 1]$, then $D = 2^{1 - k} T_k - P$ satisfies
+$D = 0$ or $\deg D \le k - 1$, while at $y_t = \cos(t\pi/k)$ ($0 \le t \le k$)
+one has $(-1)^t D(y_t) = 2^{1 - k} - (-1)^t P(y_t) > 0$. Thus $D \ne 0$ and the
+intermediate value theorem produces a root of $D$ in each $(y_{t+1}, y_t)$ for
+$0 \le t < k$, yielding $k$ distinct roots of a polynomial of degree at most
+$k - 1$, a contradiction.
+\end{proof}
+
+Applying Lemma~\ref{lem:cheb} to $P(x) = \prod_{j=0}^{N-1} (x - |z_j|)$ on
+$[1 - \eta, 1]$ with $\eta = \frac{N}{M + 2 N} \in (0, 1/2]$ yields a
+separation radius $R \in [1 - \eta, 1]$ obeying
+$\prod_{j=0}^{N-1} |R - |z_j|| \ge 2(\eta/4)^N > 0$. Hence $|z_j| \ne R$ for
+all $j$, $R \in [1/2, 1)$ since $|z_0| = 1$, and every $0 \le a \le N$ obeys
+\[
+  R^{-(M + a)}
+  \le \biggl(\frac{M + 2 N}{M + N}\biggr)^{M + N}
+  = \biggl(1 + \frac{N}{M + N}\biggr)^{M + N}
+  \le e^N.
+\]
+For $P(X) = \sum_i p_i X^i \in \C[X]$, the $\ell^1$-norm
+$\|P\|_1 = \sum_i |p_i|$ is submultiplicative: $\|P + Q\|_1 \le \|P\|_1 + \|Q\|_1$,
+$\|c P\|_1 = |c|\|P\|_1$, and $\|P Q\|_1 \le \|P\|_1 \|Q\|_1$.
+
+\begin{lemma}[Telescoping quotient and discrete Cauchy formula]
+\label{lem:cauchy}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Let $0 < R \le 1$ and $u_1, \ldots, u_a \in \C$ with $|u_i| > R$, and put
+  $A(X) = \prod_{i=1}^{a} (1 - u_i^{-1} X)$. For every $w \in \C$ with
+  $|w| = R$, there exists $Q_w \in \C[X]$ vanishing in all degrees $\ge a$
+  ($Q_w = 0$ if $a = 0$) such that $(X - w) Q_w(X) = A(X) - A(w)$ and
+  $\|Q_w\|_1 \le a \cdot 2^{a - 1} R^{-a}$.
+\item Let $R > 0$, $m \ge 1$, and $v_1, \ldots, v_b \in \C$ with $|v_i| < R$,
+  and put $B(X) = X^m \prod_{i=1}^{b} (X - v_i)$. For every $z \in \C$ with
+  $|z| > R$, setting $w_{K, r} = R e^{2\pi i r / K}$,
+  \[
+    \lim_{K \to \infty} \frac{1}{K} \sum_{r=0}^{K-1}
+      \frac{w_{K, r}}{(z - w_{K, r}) B(w_{K, r})}
+    = \frac{1}{B(z)}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Induct on $a$; the base case $a = 0$ holds with $Q_w = 0$. For $a \ge 1$,
+writing $A(X) = (1 - u_1^{-1} X) A_0(X)$ with inductive quotient $Q_0$, the
+polynomial $Q_w(X) = -u_1^{-1} A_0(X) + (1 - w u_1^{-1}) Q_0(X)$ vanishes in
+degrees $\ge a$ and satisfies $(X - w) Q_w(X) = A(X) - A(w)$. Since
+$|u_1|^{-1} < R^{-1}$, $|1 - w u_1^{-1}| < 2$, and
+$\|1 - u_i^{-1} X\|_1 < (1 + R) R^{-1} \le 2 R^{-1}$ (so
+$\|A_0\|_1 \le 2^{a - 1} R^{-(a - 1)}$), submultiplicativity gives
+$\|Q_w\|_1 \le R^{-1} 2^{a - 1} R^{-(a - 1)} + 2(a - 1) 2^{a - 2} R^{-(a - 1)}
+\le a \cdot 2^{a - 1} R^{-a}$.
+
+(2) Expanding $(x - v_i)^{-1} = x^{-1} \sum_{q=0}^{\infty} (v_i / x)^q$ for
+$|x| \ge R > |v_i|$ and taking Cauchy products yields coefficients $(c_d)_{d \ge 0}$
+with $\sum_{d=0}^{\infty} |c_d| R^{-d} < \infty$ and
+$B(x)^{-1} = \sum_{d=0}^{\infty} c_d x^{-(D + d)}$ for $|x| \ge R$, where
+$D = m + b \ge 1$. Combining with $\frac{w}{z - w} = \sum_{p=0}^{\infty} (w/z)^{p+1}$
+for $w = R\zeta$ ($|\zeta| = 1$) gives
+\[
+  \frac{w}{(z - w) B(w)}
+  = \sum_{(p, d) \in \N^2} g(p, d)\, \zeta^{(p + 1) - (D + d)},
+  \qquad
+  g(p, d) = z^{-(p + 1)} c_d R^{(p + 1) - (D + d)},
+\]
+with $\sum_{p, d} |g(p, d)| < \infty$. Averaging over
+$\zeta = e^{2\pi i r / K}$ ($0 \le r < K$) isolates $K \mid (p + 1) - (D + d)$;
+the diagonal $p + 1 = D + d$ sums to $B(z)^{-1}$, while for any finite
+$S \subset \N^2$ with $\sum_{(p, d) \notin S} |g(p, d)| < \varepsilon$ every
+off-diagonal pair in $S$ is excluded once
+$K > \max_{(p, d) \in S} (p + 1 + D + d)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:turan}}\label{subsec:proof-turan}
+
+\begin{proof}[Proof of Theorem~\ref{thm:turan}]
+(1) Set $\eta = \frac{N}{M + 2 N} \in (0, 1/2]$ and choose
+$R \in [1 - \eta, 1)$ with $\prod_{j=0}^{N-1} |R - |z_j|| \ge 2(\eta/4)^N > 0$.
+Since $1 = |z_0| \ge \dots \ge |z_{N-1}|$ and $|z_j| \ne R$, the sets
+$\cA = \{j : |z_j| > R\} = \{0, \ldots, k_{\max}\}$ and
+$\cB = \{j : |z_j| < R\} = \{k_{\max} + 1, \ldots, N - 1\}$ have sizes
+$a = k_{\max} + 1 \ge 1$ and $b = N - a$. Define
+$A(X) = \prod_{j \in \cA} (1 - z_j^{-1} X)$ and
+$B(X) = X^{M + 1} \prod_{j \in \cB} (X - z_j)$. For $|w| = R$, every
+$j \in \cA$ obeys $|1 - z_j^{-1} w| \ge (|z_j| - R)/|z_j| \ge |R - |z_j||$ and
+every $j \in \cB$ obeys $|w - z_j| \ge |R - |z_j||$, so
+\[
+  |A(w) B(w)|
+  \ge R^{M + 1} \prod_{j=0}^{N-1} \bigl|R - |z_j|\bigr|
+  \ge 2 R^{M + 1} \biggl(\frac{\eta}{4}\biggr)^N > 0.
+\]
+For each $K \ge 1$, put $w_{K, r} = R e^{2\pi i r / K}$, take $Q_{w_{K, r}}$
+from Lemma~\ref{lem:cauchy}(1), and define
+\[
+  F_K(X) = B(X) \cdot \frac{1}{K} \sum_{r=0}^{K-1}
+    \frac{-w_{K, r}}{A(w_{K, r}) B(w_{K, r})}\, Q_{w_{K, r}}(X)
+  = \sum_{\nu = M + 1}^{M + N} f_{K, \nu} X^\nu.
+\]
+Using $\|B\|_1 < 2^b$, $\|Q_{w_{K, r}}\|_1 \le a \cdot 2^{a - 1} R^{-a}$, and
+$R^{-(M + a)} \le e^N$, we obtain
+\[
+  \|F_K\|_1
+  \le \frac{R}{2 R^{M + 1} (\eta / 4)^N} \cdot 2^b \cdot a \cdot 2^{a - 1} R^{-a}
+  = \frac{a}{4} \biggl(\frac{8}{\eta}\biggr)^N R^{-(M + a)}
+  \le \frac{N}{4} \biggl(\frac{8 e (M + 2 N)}{N}\biggr)^N =: L,
+\]
+whence $\bigl|\sum_{j=0}^{N-1} b_j F_K(z_j)\bigr| \le L S_{\max}$ with
+$S_{\max} = \max_{M + 1 \le \nu \le M + N} \bigl|\sum_{j=0}^{N-1} b_j z_j^\nu\bigr|$.
+For $j \in \cB$, $F_K(z_j) = 0$; for $j \in \cA$, $A(z_j) = 0$ gives
+$-Q_{w_{K, r}}(z_j)/A(w_{K, r}) = (z_j - w_{K, r})^{-1}$, so
+$F_K(z_j) \to B(z_j)/B(z_j) = 1$ as $K \to \infty$ by
+Lemma~\ref{lem:cauchy}(2). Letting $K \to \infty$ gives
+$S_{\min} \le \bigl|\sum_{j=0}^{k_{\max}} b_j\bigr| \le L S_{\max}$, proving
+\eqref{eq:turan-smt}.
+
+(2) Given $\theta \in (0, 1)$, $u > 0$, $n \ge 1$, and $\lambda \in \cA_n$, set
+$M = \bigl\lfloor \frac{\theta}{1 - \theta} n \bigr\rfloor \ge 0$ and
+$h = \frac{u}{M + n} > 0$. Then $M + 1 > \theta(M + n)$, so
+$\nu h \in [\theta u, u]$ for all $\nu \in [M + 1, M + n]$, while
+$M + 2 n \le \frac{2 - \theta}{1 - \theta} n$. Putting
+$w_j = e^{(\lambda_j - 1) h}$, we have $|w_0| = 1$ and $|w_j| \le 1$, so a
+permutation $\pi$ with $\pi(0) = 0$ orders
+$1 = |w_{\pi(0)}| \ge \dots \ge |w_{\pi(n-1)}|$, while every $0 \le k < n$
+satisfies
+$\bigl|\sum_{j=0}^{k} \lambda_{\pi(j)}^{-1}\bigr|
+\ge 1 + \sum_{j=1}^{k} \rmRe(\lambda_{\pi(j)}^{-1}) \ge 1$. Applying part (1)
+with $N = n$, $z_j = w_{\pi(j)}$, and $b_j = \lambda_{\pi(j)}^{-1}$ gives the
+first inequality in \eqref{eq:turan-unif}; the second follows from
+$\frac{4}{n} \ge 2 (4/5)^n$ for all $n \ge 1$, and taking logarithms together
+with Theorem~\ref{thm:disproof}(2) yields \eqref{eq:log-sandwich}. (Invoking
+the sharp Kolesnik--Straus constant \cite{KolesnikStraus1983} removes the
+factor $2 - \theta \in (1, 2)$ while preserving the $\log\frac{1}{1 - \theta}
++ O(1)$ growth.)
+\end{proof}
+
+\section{Critical-Line Arithmetic Progressions and Exact Poisson Minimax}
+\label{sec:poisson}
+
+For $m \ge 0$ and $d > 0$ with $T = 2\pi / d$, pairing $1 \pm i k d$ in
+$\rmAP_{m, d} \in \cA_{2 m + 1}^{\rmcrit}$ shows that
+$e^{-\ell} F_{\rmAP_{m, d}}(\ell)$ is real, $T$-periodic, and equal to
+\[
+  S_{m, d}(\ell)
+  = 1 + \sum_{k=1}^{m}
+    \frac{2\bigl(\cos(k d \ell) + k d \sin(k d \ell)\bigr)}{1 + (k d)^2},
+  \qquad
+  \Ftil_{\rmAP_{m, d}}(\ell) = |S_{m, d}(\ell)|.
+\]
+
+\begin{lemma}[Dirichlet-kernel identity and remainder bound]
+\label{lem:dirichlet}
+Set $D_m(\varphi) = 1 + 2 \sum_{k=1}^{m} \cos(k\varphi)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For all $m \ge 0$, $d > 0$, and $r \in \R$, with $T = 2\pi / d$,
+  \[
+    S_{m, d}(r)
+    = \frac{e^{-r}}{d (1 - e^{-T})}
+      \int_{-d r}^{-d r + 2\pi} e^{-\varphi / d} D_m(\varphi)\, d\varphi.
+  \]
+\item For all $d > 0$ and $\eta \in (0, \pi]$ there exists $C = C(d, \eta) > 0$
+  such that for all $m \ge 0$ and $-(2\pi - \eta) \le \alpha \le \beta \le
+  2\pi - \eta$,
+  \[
+    \biggl|\int_\alpha^\beta (e^{-\varphi / d} - 1) D_m(\varphi)\, d\varphi\biggr|
+    \le \frac{C}{m + 1}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Integrating by parts gives
+$\int_0^T e^{-t} \cos(k d (t - r))\, dt
+= (1 - e^{-T})\frac{\cos(k d r) + k d \sin(k d r)}{1 + (k d)^2}$ for all
+$k \ge 0$. Summing $k = 0$ and twice $1 \le k \le m$, then substituting
+$\varphi = d(t - r)$, proves the formula.
+
+(2) Telescoping yields
+$D_m(\varphi)\sin(\varphi/2) = \sin\bigl((m + \frac{1}{2})\varphi\bigr)$. Put
+$B = 2\pi - \eta \in [\pi, 2\pi)$ and
+$Q(\varphi) = (e^{-\varphi/d} - 1)/\sin(\varphi/2)$ on
+$[-B, B] \setminus \{0\}$. Since $|\sin(\varphi/2)| \ge c_0 |\varphi|$ on
+$[-B, B]$ for some $c_0 = c_0(\eta) > 0$ and
+$|e^{-\varphi/d} - 1| \le d^{-1} e^{B/d} |\varphi|$, we have
+$|Q(\varphi)| \le M_0 := (c_0 d)^{-1} e^{B/d}$. Moreover
+$Q'(\varphi) = N(\varphi)/\sin^2(\varphi/2)$ where
+$N(\varphi) = -d^{-1} e^{-\varphi/d}\sin(\varphi/2)
+- \frac{1}{2}(e^{-\varphi/d} - 1)\cos(\varphi/2)$ obeys $N(0) = 0$ and
+$N'(\varphi) = \bigl(d^{-2} e^{-\varphi/d}
++ \frac{1}{4}(e^{-\varphi/d} - 1)\bigr)\sin(\varphi/2)$, giving
+$|N'(x)| \le e^{B/d}(d^{-2} + (2 d)^{-1})|x|$ and hence
+$|Q'(\varphi)| \le M_1 := c_0^{-2} e^{B/d}(d^{-2} + (2 d)^{-1})$ on
+$[-B, B] \setminus \{0\}$. Integrating
+$Q(\varphi)\sin\bigl((m + \frac{1}{2})\varphi\bigr)$ by parts on
+$[\varepsilon, v] \subset (0, B]$ and sending $\varepsilon \to 0^+$ bounds the
+$[0, v]$ integral by $(2 M_0 + v M_1)/(m + 1/2)$, and analogously on $[u, 0]$
+for $u \in [-B, 0]$. Splitting $[\alpha, \beta]$ at $0$ when
+$\alpha < 0 < \beta$ gives the bound with $C = 2(4 M_0 + 2 B M_1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poisson}]
+(1) We have $\int_0^\pi D_m = \int_{-\pi}^0 D_m = \pi$ and
+$\int_\alpha^{\alpha + 2\pi} D_m = 2\pi$. Given $0 < a \le b < T$, put
+$\eta = \min(\pi, d a, 2\pi - d b) \in (0, \pi]$; for $\ell \in [a, b]$,
+$[-d\ell, -d\ell + 2\pi] \subset [-(2\pi - \eta), 2\pi - \eta]$, so splitting
+$e^{-\varphi/d} = 1 + (e^{-\varphi/d} - 1)$ in Lemma~\ref{lem:dirichlet}(1) and
+applying Lemma~\ref{lem:dirichlet}(2) yields the uniform $O(1/(m + 1))$ bound
+for $S_{m, d}(\ell)$ and hence for $|S_{m, d}(\ell)|$. For arbitrary
+$\ell \in \R$, reduce by $T$-periodicity to
+$r = \ell - \lfloor \ell / T \rfloor T \in [0, T)$. If $r \in (0, T)$, apply
+the uniform bound on $[r, r]$. If $r = 0$, split $[0, 2\pi]$ at $\pi$ and shift
+$[\pi, 2\pi]$ by $-2\pi$ to obtain
+\[
+  \int_0^{2\pi} e^{-\varphi/d} D_m(\varphi)\, d\varphi
+  = (1 + e^{-T})\pi
+    + \int_0^\pi (e^{-\varphi/d} - 1) D_m(\varphi)\, d\varphi
+    + e^{-T} \int_{-\pi}^0 (e^{-\psi/d} - 1) D_m(\psi)\, d\psi,
+\]
+whose two remainders are $O(1/(m + 1))$ by Lemma~\ref{lem:dirichlet}(2) at
+$\eta = \pi$, leaving $\frac{T}{1 - e^{-T}}\frac{1 + e^{-T}}{2} = L_d(\ell) > 0$.
+
+(2) Write $\Phi(t) = \frac{t}{1 - e^{-t}}$ for $t > 0$ and
+$V = \min(1, \Phi(u) e^{-\theta u})$. Since
+$\Phi'(t) = e^t(e^t - 1 - t)/(e^t - 1)^2 > 0$ and $\lim_{t \to 0^+} \Phi(t) = 1$,
+$\Phi$ is strictly increasing with $\Phi(t) > 1$. Also
+$h(T) = T(1 + e^{-T}) - 2(1 - e^{-T})$ has $h(0) = 0$ and
+$h'(T) = 1 - (1 + T) e^{-T} > 0$, so $L_d(k T) > 1$ for every $k \in \Z$, and
+$0 < L_d(\ell) \le \Phi(T)$ on $\R$. We check $S_{\theta, u}(d) > V$ in three
+exhaustive cases on $T = 2\pi / d$:
+\begin{itemize}[leftmargin=1.8em]
+\item If $T > u$, then $[\theta u, u] \subset (0, T)$ and
+  $S_{\theta, u}(d) \ge L_d(\theta u) = \Phi(T) e^{-\theta u}
+  > \Phi(u) e^{-\theta u} \ge V$.
+\item If $k T \in [\theta u, u]$ for some $k \in \Z$ (covering $T = u$ and all
+  $d \ge 2\pi / ((1 - \theta) u)$, where $T \le (1 - \theta) u$ and
+  $k = \lfloor u / T \rfloor$), then $S_{\theta, u}(d) \ge L_d(k T) > 1 \ge V$;
+  pointwise convergence in part (1) then forces
+  $\liminf_{m \to \infty} M_{\theta, u}(\rmAP_{m, d}) > 1$.
+\item If $T < u$ and $[\theta u, u] \cap T\Z = \emptyset$, then
+  $[\theta u, u] \subset (k T, (k + 1) T)$ for some integer $k \ge 1$. Put
+  $T_0 = \frac{u}{k + 1} \in (0, T)$ and $x = e^{-T_0} \in (0, 1)$, so
+  $x^{k + 1} = e^{-u}$; since $x^k < x^j$ for $0 \le j < k$, one obtains
+  $(k + 1) x^k (1 - x) < 1 - x^{k + 1}$. Since $\Phi(T_0) e^{k T_0} = \frac{u}{(k + 1) x^k (1 - x)} > \Phi(u)$,
+  monotonicity of $\Phi$ gives
+  $S_{\theta, u}(d) \ge \Phi(T) e^{k T - \theta u}
+  > \Phi(T_0) e^{k T_0 - \theta u} > \Phi(u) e^{-\theta u} \ge V$.
+\end{itemize}
+Conversely, for $T > u$ one has $S_{\theta, u}(d) = \Phi(T) e^{-\theta u} \to
+\Phi(u) e^{-\theta u}$ as $T \to u^+$, while $S_{\theta, u}(d) \le \Phi(T)$ tends to $1$
+as $T \to 0^+$, establishing $\inf_{d > 0} S_{\theta, u}(d) = V$. Finally,
+$\inf_{n \ge 1} \ccrit(\theta, u, n) \le \ccrit(\theta, u, 1) = 1$, and taking
+$T > u$ close to $u$ and $m$ large in part (1) on $[\theta u, u] \subset (0, T)$
+yields $\inf_{n \ge 1} \ccrit(\theta, u, n) \le \Phi(u) e^{-\theta u}$.
+\end{proof}
+
+\section{Sharp Dual Phase Transitions for Two Frequencies}\label{sec:n2}
+
+For $\lambda = (1, x + i y) \in \cA_2$ with $x \in (0, 1]$ and $y \in \R$, put
+$r(\ell) = e^{(x - 1)\ell}/\sqrt{x^2 + y^2} > 0$ and
+$\alpha = \arctan(y / x) \in (-\pi/2, \pi/2)$, so
+$e^{(\lambda_1 - 1)\ell}/\lambda_1 = r(\ell) e^{i(y\ell - \alpha)}$ and
+\[
+  \Ftil_\lambda(\ell)^2
+  = 1 + r(\ell)^2 + 2 r(\ell) \cos(y \ell - \alpha).
+\]
+
+\begin{lemma}[Phase trapping]\label{lem:trap}
+Let $\theta \in (0, 1)$, $u > 0$, and $\lambda = (1, x + i y) \in \cA_2$ with
+$M_{\theta, u}(\lambda) \le 1$. Then $y \ne 0$, and after replacing
+$(y, \alpha)$ by $(|y|, \rmsgn(y)\alpha)$ so that $y > 0$ and
+$\alpha \in (0, \pi/2)$, there exists an integer $k \ge 0$ such that
+\[
+  \Bigl(2 k + \frac{1}{2}\Bigr)\pi
+  < y \theta u - \alpha
+  < y u - \alpha
+  < \Bigl(2 k + \frac{3}{2}\Bigr)\pi.
+\]
+\end{lemma}
+
+\begin{proof}
+For every $\ell \in [\theta u, u]$, $r(\ell) > 0$ and
+$\Ftil_\lambda(\ell)^2 \le 1$ give $\cos(y\ell - \alpha) \le -r(\ell)/2 < 0$,
+excluding $y = 0$. Passing to $(|y|, \rmsgn(y)\alpha)$ leaves
+$\cos(y\ell - \alpha)$ unchanged and makes $\varphi(\ell) = y\ell - \alpha$
+strictly increasing. Setting
+$k = \bigl\lfloor \frac{\varphi(\theta u) - \pi/2}{2\pi} \bigr\rfloor \in \Z$,
+negativity of $\cos\varphi(\theta u)$ forces
+$(2 k + \frac{1}{2})\pi < \varphi(\theta u) < (2 k + \frac{3}{2})\pi$, the
+intermediate value theorem forces $\varphi(u) < (2 k + \frac{3}{2})\pi$, and
+$\varphi(\theta u) > -\alpha > -\pi/2$ forces $k \ge 0$.
+\end{proof}
+
+\subsection{Full strip $\cA_2$: the $\theta = 1/3$ threshold}
+\label{subsec:n2-strip}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n2}\textup{(1)}]
+Fix $\theta \in (0, 1)$, $u > 0$, and $\lambda = (1, x + i y) \in \cA_2$; we
+may assume $M_{\theta, u}(\lambda) \le 1$ and take $y > 0$,
+$\alpha \in (0, \pi/2)$, and $k \ge 0$ from Lemma~\ref{lem:trap}. Combining
+$y\theta u > (2 k + \frac{1}{2})\pi + \alpha$ with
+$\theta y u < \theta\bigl((2 k + \frac{3}{2})\pi + \alpha\bigr)$ gives
+\[
+  (1 - \theta)\alpha
+  < \bigl((3\theta - 1) - 4 k (1 - \theta)\bigr)\frac{\pi}{2}
+  \le \frac{3\theta - 1}{2}\,\pi.
+\]
+If $\theta \le 1/3$, this contradicts $(1 - \theta)\alpha > 0$, so
+$M_{\theta, u}(\lambda) > 1$ and $c(\theta, u, 2) = 1$.
+
+If $\theta \in (1/3, 1)$, write $\varphi(\theta u) = (2 k + 1)\pi - \beta_0$,
+$\varphi(u) = (2 k + 1)\pi + \beta_1$, and
+$\beta = \max(\beta_0, \beta_1) \in (0, \pi/2)$. Since
+$y\theta u > (2 k + 1)\pi - \beta \ge \pi - \beta$ and
+$(1 - \theta) y u = \beta_0 + \beta_1 \le 2\beta$, eliminating $y u$ gives
+$\beta > \frac{\pi(1 - \theta)}{1 + \theta} \in (0, \pi/2)$. At the endpoint
+$\ell_* \in \{\theta u, u\}$ attaining $|\varphi(\ell_*) - (2 k + 1)\pi| = \beta$,
+completing the square yields
+$M_{\theta, u}(\lambda) \ge \Ftil_\lambda(\ell_*) \ge |\sin\varphi(\ell_*)|
+= \sin\beta > \sin\bigl(\frac{\pi(1 - \theta)}{1 + \theta}\bigr)$.
+
+Conversely, for $\theta \in (1/3, 1)$, set
+$\delta = \frac{3\theta - 1}{2(1 + \theta)}\pi \in (0, \pi/2)$,
+$\omega = \frac{2\pi}{1 + \theta}$, and $\sigma = \sin(\delta/2) > 0$, choose
+$a > 0$ with $e^{-a\theta} \le \sigma/2$, and test
+$\lambda^{(u)} = (1, (1 - a/u) + i(\omega/u))$. For $u$ sufficiently large,
+$\lambda^{(u)} \in \cA_2$, $\alpha_u = \arctan(\omega/(u - a)) < \delta/2$,
+$\varphi_u(\ell) \in [\pi/2 + \delta/2, 3\pi/2 - \delta/2]$ (so
+$\cos\varphi_u(\ell) \le -\sigma$), and
+$\frac{1}{2} e^{-a} \le r_u(\ell) \le 2 e^{-a\theta} \le \sigma$ across
+$[\theta u, u]$. Thus
+$\Ftil_{\lambda^{(u)}}(\ell)^2 = 1 + r_u(\ell)(r_u(\ell) + 2\cos\varphi_u(\ell))
+\le 1 - \frac{1}{2}\sigma e^{-a} < 1$, giving
+$c(\theta, u, 2) \le \sqrt{1 - \frac{1}{2}\sigma e^{-a}} < 1$ for all $u \ge U$.
+\end{proof}
+
+\subsection{Critical line $\Atwocrit$: the $\theta = 1/2$ threshold and exact
+limit}\label{subsec:n2-crit}
+
+When $x = 1$, $\lambda = (1, 1 + i y) \in \Atwocrit$ with $y > 0$ and
+$\alpha = \arctan y \in (0, \pi/2)$ has constant amplitude
+$r = (1 + y^2)^{-1/2} = \cos\alpha$, so
+\[
+  \Ftil_\lambda(\ell)^2
+  = (1 - \cos\alpha)^2
+    + 4 \cos\alpha \sin^2\biggl(\frac{y\ell - \alpha - (2 k + 1)\pi}{2}\biggr).
+\]
+
+\begin{lemma}[Triple-angle and quasiconcavity bound]\label{lem:quasi}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Every $t \in (0, \pi/6)$ obeys $\sin t < \frac{1}{2}\sin(3 t)$;
+  equivalently, $\cos\alpha > 2\sin\bigl(\frac{\pi - 2\alpha}{6}\bigr)$ for all
+  $\alpha \in (0, \pi/2)$.
+\item For all $\alpha \in (0, \pi/2)$ and $g_0 \in [0, \pi/3]$, writing
+  $\tau = 1 + \alpha/\pi \in (1, 3/2)$,
+  \[
+    (1 - \cos\alpha)^2 + 4 \cos\alpha \sin^2\biggl(\frac{\tau g_0}{2}\biggr)
+    > 4 \sin^2\biggl(\frac{g_0}{2}\biggr).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) On $(0, \pi/6)$, $0 < \sin t < 1/2$, so
+$\sin(3 t) = \sin t (3 - 4\sin^2 t) > 2\sin t$; put
+$t = (\pi - 2\alpha)/6$.
+
+(2) Fix $\alpha \in (0, \pi/2)$ and rewrite the difference as
+$H(g) = \cos^2\alpha - 1 + 2\cos g - 2\cos\alpha\cos(\tau g)$ for
+$g \in [0, \pi/3]$. Then $H(0) = (1 - \cos\alpha)^2 > 0$, while
+$H(\pi/3) = \cos\alpha\bigl(\cos\alpha - 2\sin\frac{\pi - 2\alpha}{6}\bigr) > 0$
+by part (1). At any interior minimum $g_* \in (0, \pi/3)$, we have
+$0 < g_* < \tau g_* < \pi/2$, $H'(g_*) = 2(\tau\cos\alpha\sin(\tau g_*) - \sin g_*) = 0$,
+and $\tau\tan g_* < \tan(\tau g_*)$ (since $\sec^2(\tau s) > \sec^2 s$ on
+$(0, g_*]$), which yields
+\[
+  H''(g_*)
+  = \frac{2}{\sin(\tau g_*)}
+    \bigl(\tau\sin g_*\cos(\tau g_*) - \cos g_*\sin(\tau g_*)\bigr) < 0,
+\]
+a contradiction. Thus $H(g) \ge \min(H(0), H(\pi/3)) > 0$ on $[0, \pi/3]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n2}\textup{(2)}]
+Let $\theta \in (0, 1)$, $u > 0$, and $\lambda = (1, 1 + i y) \in \Atwocrit$
+with $M_{\theta, u}(\lambda) \le 1$. By Lemma~\ref{lem:trap}, taking $y > 0$,
+$\alpha = \arctan y \in (0, \pi/2)$, $k \ge 0$, and
+$\beta = \max(\beta_0, \beta_1) \in (0, \pi/2)$, the bounds
+$y\theta u \ge \pi + \alpha - \beta$ and $(1 - \theta) y u \le 2\beta$ imply
+$\beta \ge \frac{1 - \theta}{1 + \theta}(\pi + \alpha)$, and at the maximizing
+endpoint $\ell_* \in \{\theta u, u\}$ one has
+$M_{\theta, u}(\lambda)^2 \ge (1 - \cos\alpha)^2 + 4\cos\alpha\sin^2(\beta/2)$.
+If $\theta \le 1/2$, then $\beta/2 \ge (\pi + \alpha)/6$, so
+Lemma~\ref{lem:quasi}(2) at $g_0 = \pi/3$ gives $M_{\theta, u}(\lambda)^2 > 1$,
+a contradiction; hence $M_{\theta, u}(\lambda) > 1$ for all
+$\lambda \in \Atwocrit$ and $\ccrit(\theta, u, 2) = 1$. If
+$\theta \in (1/2, 1)$, putting $g_0 = \frac{\pi(1 - \theta)}{1 + \theta} \in
+(0, \pi/3)$ gives $\beta/2 \ge \frac{g_0}{2}(1 + \alpha/\pi)$ and hence
+$M_{\theta, u}(\lambda) > 2\sin(g_0/2)$ by Lemma~\ref{lem:quasi}(2).
+
+Conversely, for $\theta \in (1/2, 1)$ and $u > 0$, the tuple
+$\lambda^{(u)} = (1, 1 + i\omega/u) \in \Atwocrit$ with
+$\omega = \frac{2\pi}{1 + \theta}$ and $\alpha_u = \arctan(\omega/u) \to 0^+$
+satisfies $|\varphi_u(\ell) - \pi| \le g_0 + \alpha_u$ on $[\theta u, u]$. Once
+$g_0 + \alpha_u < \pi/2$,
+\[
+  2\sin(g_0/2)
+  \le \ccrit(\theta, u, 2)
+  \le \sqrt{(1 - \cos\alpha_u)^2
+      + 4\cos\alpha_u\sin^2\Bigl(\frac{g_0 + \alpha_u}{2}\Bigr)}
+  \xrightarrow{u \to \infty} 2\sin(g_0/2),
+\]
+proving \eqref{eq:n2-crit-lim} and the equivalence
+$(\forall u > 0,\; \ccrit(\theta, u, 2) = 1) \iff \theta \le 1/2$.
+\end{proof}
+
+\section{Lean 4 Formalization and Concluding Remarks}\label{sec:lean}
+
+\subsection{Formalization and declaration map}\label{subsec:trace}
+
+Every definition, auxiliary lemma, and theorem of
+Sections~\ref{sec:intro}--\ref{sec:n2} is formalized and verified in Lean 4 in
+\leanid{Mathoverflow516735.lean} (within namespace
+\leanid{Mathoverflow516735}) over the single Mathlib import
+\texttt{Mathlib.\allowbreak Analysis.\allowbreak SpecialFunctions.\allowbreak ImproperIntegrals} and depending only
+on the standard axioms \leanid{propext}, \leanid{Classical.choice}, and
+\leanid{Quot.sound}. Table~\ref{tab:lean} summarizes the principal declarations
+and their exact line numbers.
+
+\begin{table}[ht]
+\centering
+\caption{Principal exported declarations in \texttt{Mathoverflow516735.lean}
+aligned with the theorems of this paper.}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.63\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\toprule
+Declaration and line & Paper reference \\
+\midrule
+\leandecl{backward\_average\_laplace\_integral}{273},
+\leandecl{critTuranConst\_antitone\_n}{510},
+\leandecl{turanConst\_antitone\_n}{522} &
+Proposition~\ref{prop:struct}(2)--(3) \\
+\leandecl{horocycleConfig\_properties}{760},
+\leandecl{laguerre\_generating\_function}{966},
+\leandecl{horocycle\_laguerre\_expansion}{1177},
+\leandecl{horocycle\_two\_sided\_sandwich}{1345} &
+Theorem~\ref{thm:horo} \\
+\leandecl{horocycle\_harmonic\_exp\_upper}{1527},
+\leandecl{turanConst\_harmonic\_exp\_upper}{1582},
+\leandecl{stripTuranConst\_harmonic\_exp\_upper}{1591} &
+Theorem~\ref{thm:disproof}(1) \\
+\leandecl{saddleKappa}{1676},
+\leandecl{saddleRate}{1680},
+\leandecl{saddleKappa\_spec}{1683},
+\leandecl{saddleRate\_bounds}{1757},
+\leandecl{turanConst\_saddle\_upper}{1948},
+\leandecl{turanConst\_uniform\_n\_saddle\_upper}{2004},
+\leandecl{turanConst\_ray\_saddle\_decay}{2072} &
+Theorem~\ref{thm:disproof}(2) \\
+\leandecl{turanConst\_full\_u\_decay}{2129},
+\leandecl{turanConst\_u\_decay\_rate}{2200} &
+Theorem~\ref{thm:disproof}(3) \\
+\leandecl{stripTuranConst\_no\_poly\_lower\_bound}{2315},
+\leandecl{mathoverflow\_516735\_disproof\_per\_theta}{2380},
+\leandecl{mathoverflow\_516735}{2391} &
+Theorem~\ref{thm:disproof}(4) and Problem~\ref{prob:caceres} \\
+\leandecl{turan\_second\_main\_theorem}{3273},
+\leandecl{turanConst\_uniform\_lower}{3739},
+\leandecl{turanConst\_uniform\_two\_sided\_log}{3916} &
+Theorem~\ref{thm:turan}(1)--(2) \\
+\leandecl{regularAP\_uniform\_error}{4784},
+\leandecl{regularAP\_poisson\_tendsto}{4868},
+\leandecl{poissonSup\_strict\_lower}{5097},
+\leandecl{regularAP\_eventually\_gt\_one}{5290},
+\leandecl{poissonSup\_minimax}{5312},
+\leandecl{critTuranConst\_exp\_u\_decay}{5390} &
+Theorem~\ref{thm:poisson}(1)--(2) \\
+\leandecl{turanConst\_two\_lower}{5579},
+\leandecl{turanConst\_two\_eventually\_lt\_one}{5782},
+\leandecl{turanConst\_two\_eq\_one\_iff}{5938},
+\leandecl{critTuranConst\_two\_lower}{6219},
+\leandecl{critTuranConst\_two\_tendsto}{6385},
+\leandecl{critTuranConst\_two\_eq\_one\_iff}{6507} &
+Theorem~\ref{thm:n2}(1)--(2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open quantitative problems}\label{subsec:open}
+
+Three quantitative questions remain open. First, for fixed $\theta \in (0, 1)$,
+Theorems~\ref{thm:disproof}(2) and \ref{thm:turan}(2) confine
+$\Lambda(\theta) = \liminf_{n \to \infty}
+(-n^{-1} \log \inf_{u \ge 1} c(\theta, u, n))$ to
+$\bigl[\beta_*(\theta), \log\frac{8 e (2 - \theta)}{1 - \theta}\bigr]$ (and to
+$\bigl[\beta_*(\theta), \log\frac{8 e}{1 - \theta}\bigr]$ via
+\cite{KolesnikStraus1983}); determining whether the limit exists and its
+asymptotics as $\theta \to 1^-$ (compare
+\cite{BalkemaTijdeman1973,KolesnikStraus1983,Makai1964}) remains open. Second,
+for fixed $u > 0$, Theorems~\ref{thm:disproof}(3) and \ref{thm:poisson}(2) give
+$\inf_{n \ge 1} c(\theta, u, n) \le \inf_{n \ge 1} \ccrit(\theta, u, n)
+\le \min\bigl(1, \frac{u}{1 - e^{-u}} e^{-\theta u}\bigr)$ and
+$\limsup_{u \to \infty} u^{-1} \log \inf_{n \ge 1} c(\theta, u, n) \le -\theta$;
+it remains open to determine the exact values and positivity of these infima
+for unrestricted ordinates. Third, for $n = 2$ and $\theta \in (1/3, 1)$,
+finding the exact limit $\lim_{u \to \infty} c(\theta, u, 2) \in
+\bigl[\sin\frac{\pi(1 - \theta)}{1 + \theta}, 1\bigr)$ would complete the
+two-frequency comparison with \eqref{eq:n2-crit-lim}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BalkemaTijdeman1973}
+A.~A. Balkema and R.~Tijdeman, \emph{Some estimates in the theory of
+exponential sums}, Acta Math. Acad. Sci. Hungar. \textbf{24} (1973), no.~1--2,
+115--133, \doi{10.1007/BF01894619}.
+
+\bibitem{BorweinErdelyi1995}
+P.~Borwein and T.~Erd\'elyi, \emph{Polynomials and Polynomial Inequalities},
+Graduate Texts in Mathematics, vol.~161, Springer-Verlag, New York, 1995,
+\doi{10.1007/978-1-4612-0793-1}.
+
+\bibitem{Caceres2026}
+Pedro Caceres, \emph{A Tur\'an-type lower bound for exponential sums whose
+coefficients are $1/\lambda_j$ with $\rmRe\,\lambda_j > 0$}, MathOverflow
+Question 516735, posted November 6, 2026,
+\url{https://mathoverflow.net/questions/516735}.
+
+\bibitem{DancsTuran1973}
+S.~Dancs and P.~Tur\'an, \emph{Investigations in the powersum theory II}, Acta
+Arith. \textbf{25} (1973), no.~1, 105--113, \doi{10.4064/aa-25-1-105-113}.
+
+\bibitem{KolesnikStraus1983}
+G.~Kolesnik and E.~G. Straus, \emph{On the sum of powers of complex numbers},
+in \emph{Studies in Pure Mathematics: To the Memory of Paul Tur\'an},
+Birkh\"auser, Basel, 1983, pp.~427--442,
+\doi{10.1007/978-3-0348-5438-2_38}.
+
+\bibitem{Makai1964}
+E.~Makai, \emph{On a minimum problem. II}, Acta Math. Acad. Sci. Hungar.
+\textbf{15} (1964), no.~1--2, 63--66, \doi{10.1007/BF01897022}.
+
+\bibitem{Montgomery1994}
+H.~L. Montgomery, \emph{Ten Lectures on the Interface between Analytic Number
+Theory and Harmonic Analysis}, CBMS Regional Conference Series in Mathematics,
+vol.~84, American Mathematical Society, Providence, RI, 1994,
+\doi{10.1090/cbms/084}.
+
+\bibitem{SosTuran1955}
+V.~T. S\'os and P.~Tur\'an, \emph{On some new theorems in the theory of
+diophantine approximations}, Acta Math. Acad. Sci. Hungar. \textbf{6} (1955),
+no.~3--4, 241--255, \doi{10.1007/BF02024389}.
+
+\bibitem{Turan1984}
+P.~Tur\'an, \emph{On a New Method of Analysis and Its Applications}, Pure and
+Applied Mathematics, John Wiley \& Sons, New York, 1984, ISBN 978-0-471-89255-7.
+
+\end{thebibliography}
+
+\end{document}
